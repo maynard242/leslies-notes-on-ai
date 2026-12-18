@@ -375,7 +375,7 @@ topics: [test]
 # Invalid section
 `);
     try {
-      expect(() => listNotes()).toThrow("section must be Data, Training, Post-Training, Agents, Governance, Economics, or Misc");
+      expect(() => listNotes()).toThrow(/section must be Data, Training, Post-Training, Agents, Governance, or Misc/);
     } finally {
       fs.rmSync(file, { force: true });
     }
