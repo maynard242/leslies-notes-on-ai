@@ -40,7 +40,7 @@ The figures below are invented to show the accounting. Each arm takes 100 inquir
 | Additional tool usage and allocated pilot support | S$0 | S$60 |
 | **Cost per resolved inquiry** | **S$5.83** | **S$6.46** |
 
-The initial drafts save 180 minutes. Checking consumes 100 more minutes and follow-up takes another 80. No staff time is released. Both groups resolve 96 inquiries; neither gets to remove the work spent on the remaining four from its costs. The assisted desk costs S$620 to do what the ordinary desk does for S$560. Common costs are omitted equally. The extra S$60 is an illustrative allocation, not a vendor price.
+The initial drafts save 180 minutes. Checking consumes 100 more minutes and follow-up takes another 80. No staff time is released. Both groups resolve 96 inquiries; neither gets to remove the work spent on the remaining four from its costs. Measured in Singapore dollars, the assisted desk spends 620 to do what the ordinary desk does for 560. Both totals omit the same common costs. The extra 60 dollars is an illustrative allocation, not a vendor price.
 
 **Decision: do not expand on a labor-saving claim.** At this volume and pay rate, the assisted desk would need to free 60 staff minutes per 100 inquiries just to cover the extra S$60, with quality and resolutions unchanged. Even then, freed time is capacity, not cash, unless the manager can reduce paid hours or use those minutes for work that would otherwise go undone. Better access for an underserved language might still justify the expense. Measure and fund that benefit on its own terms.
 
