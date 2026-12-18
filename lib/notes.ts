@@ -19,6 +19,7 @@ import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import type { Heading, Root } from "mdast";
 import { NOTE_SECTIONS, type NoteSection } from "@/lib/sections";
+import { validateFrontMatter } from "@/lib/validate-meta";
 
 export { NOTE_SECTIONS } from "@/lib/sections";
 
@@ -83,45 +84,15 @@ export type Note = NoteMeta & {
   toc: TocItem[];
 };
 
-function assertDate(value: unknown, field: string, slug: string): string {
-  const parsed = typeof value === "string" ? new Date(`${value}T00:00:00Z`) : null;
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || !parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
-    throw new Error(`${slug}: ${field} must be a valid YYYY-MM-DD date`);
-  }
-  return value;
-}
+function buildMeta(slug: string, data: Record<string, unknown>, content: string): NoteMeta {
+  validateFrontMatter(slug, data, content);
 
-function parseMeta(slug: string, data: Record<string, unknown>, content: string): NoteMeta {
-  const required = ["title", "description", "kind", "section", "status"] as const;
-  for (const field of required) {
-    if (typeof data[field] !== "string" || !data[field].trim()) {
-      throw new Error(`${slug}: missing or invalid ${field}`);
-    }
-  }
   const description = data.description as string;
   if (description.trim().length < 50 || description.trim().length > 180) {
     throw new Error(`${slug}: description must be 50–180 characters`);
   }
   if (!/[.!?]$/.test(description.trim())) {
     throw new Error(`${slug}: description must be one specific sentence`);
-  }
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.kind as string)) {
-    throw new Error(`${slug}: kind must be a kebab-case value`);
-  }
-  if (!NOTE_SECTIONS.includes(data.section as NoteSection)) {
-    throw new Error(`${slug}: section must be Data, Training, Post-Training, Agents, Governance, Economics, or Misc`);
-  }
-  if (!Array.isArray(data.topics) || !data.topics.length || data.topics.some((topic) => typeof topic !== "string" || !topic.trim())) {
-    throw new Error(`${slug}: topics must be a non-empty string array`);
-  }
-  if (!["Draft", "Reviewed", "Maintained", "Archived"].includes(data.status as string)) {
-    throw new Error(`${slug}: status must be Draft, Reviewed, Maintained, or Archived`);
-  }
-  if (data.version !== undefined && (typeof data.version !== "string" || !data.version.trim())) {
-    throw new Error(`${slug}: version must be a non-empty string when provided`);
-  }
-  if (data.order !== undefined && (typeof data.order !== "number" || !Number.isFinite(data.order))) {
-    throw new Error(`${slug}: order must be a finite number when provided`);
   }
 
   const stats = readingTime(content);
@@ -131,9 +102,9 @@ function parseMeta(slug: string, data: Record<string, unknown>, content: string)
     description: data.description as string,
     kind: data.kind as string,
     section: data.section as NoteSection,
-    published: assertDate(data.published, "published", slug),
-    updated: assertDate(data.updated, "updated", slug),
-    checked: data.checked === undefined ? undefined : assertDate(data.checked, "checked", slug),
+    published: data.published as string,
+    updated: data.updated as string,
+    checked: data.checked === undefined ? undefined : data.checked as string,
     version: data.version as string | undefined,
     status: data.status as NoteStatus,
     topics: data.topics as string[],
@@ -182,7 +153,7 @@ export function getNoteSlugs() {
   return getAllNoteSources().flatMap((source) => {
     const raw = fs.readFileSync(source.file, "utf8");
     const parsed = matter(raw);
-    const meta = parseMeta(source.slug, parsed.data, parsed.content);
+    const meta = buildMeta(source.slug, parsed.data, parsed.content);
     assertSectionPath(source, meta.section);
     return meta.status === "Draft" ? [] : [source.slug];
   });
@@ -193,7 +164,7 @@ export function listNotes(): NoteMeta[] {
     .map((source) => {
       const raw = fs.readFileSync(source.file, "utf8");
       const parsed = matter(raw);
-      const meta = parseMeta(source.slug, parsed.data, parsed.content);
+      const meta = buildMeta(source.slug, parsed.data, parsed.content);
       assertSectionPath(source, meta.section);
       return { meta, isDraft: parsed.data.status === "Draft" };
     })
@@ -241,7 +212,7 @@ export async function getNoteBySlug(slug: string): Promise<Note | null> {
   const raw = fs.readFileSync(source.file, "utf8");
   const parsed = matter(raw);
   if (parsed.data.status === "Draft") return null;
-  const meta = parseMeta(slug, parsed.data, parsed.content);
+  const meta = buildMeta(slug, parsed.data, parsed.content);
   assertSectionPath(source, meta.section);
   return {
     ...meta,
