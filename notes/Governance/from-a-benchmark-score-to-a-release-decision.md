@@ -5,7 +5,7 @@ kind: "checklist"
 section: "Governance"
 published: "2026-12-19"
 updated: "2026-12-19"
-status: "Draft"
+status: "Reviewed"
 topics:
   - evaluation
   - SEA-HELM
@@ -61,4 +61,4 @@ To reopen the decision, require the corrected candidate to pass the original blo
 
 ## Change history
 
-- **2026-12-19:** Initial draft.
+- **2026-12-19:** Published the initial release checklist and its worked multilingual help-desk example.

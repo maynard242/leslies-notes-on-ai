@@ -5,7 +5,7 @@ kind: "guide"
 section: "Training"
 published: "2026-12-19"
 updated: "2026-12-19"
-status: "Draft"
+status: "Reviewed"
 topics:
   - evaluation
   - multilingual models
@@ -60,4 +60,4 @@ For that comparison, hold the source and evaluation cases fixed. Put the adapted
 
 ## Change history
 
-- **2026-12-19:** Initial draft.
+- **2026-12-19:** Published the initial guide, with a worked comparison of retrieval, policy logic and training.

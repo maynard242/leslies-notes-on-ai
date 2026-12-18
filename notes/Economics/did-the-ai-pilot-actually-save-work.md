@@ -5,7 +5,7 @@ kind: "guide"
 section: "Economics"
 published: "2026-12-19"
 updated: "2026-12-19"
-status: "Draft"
+status: "Reviewed"
 topics:
   - AI adoption
   - productivity
@@ -70,4 +70,4 @@ For the investment decision this worksheet serves, see [AI for Boards: Strategy,
 
 ## Change history
 
-- **2026-12-19:** Initial draft.
+- **2026-12-19:** Published the initial pilot worksheet, including review time, follow-up and cost per resolved inquiry.

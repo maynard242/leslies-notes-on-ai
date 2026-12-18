@@ -24,7 +24,7 @@ export function validateFrontMatter(
   }
 
   if (!NOTE_SECTIONS.includes(data.section as NoteSection)) {
-    throw new Error(`${slug}: section must be Data, Training, Post-Training, Agents, Governance, or Misc`);
+    throw new Error(`${slug}: section must be ${new Intl.ListFormat("en-US", { type: "disjunction" }).format(NOTE_SECTIONS)}`);
   }
 
   if (!Array.isArray(data.topics) || !data.topics.length || data.topics.some((topic) => typeof topic !== "string" || !topic.trim())) {
