@@ -10,9 +10,9 @@ topics:
   - "pretraining"
   - "Southeast Asia"
 published: "2026-08-05"
-updated: "2026-08-05"
+updated: "2026-12-19"
 checked: "2026-08-05"
-version: "1.0"
+version: "1.1"
 status: "Reviewed"
 order: 1
 ---
@@ -21,7 +21,7 @@ order: 1
 
 The core challenge in building a Southeast Asian language model is not the Transformer architecture. It is the data system: deciding which text adds regional capability and which merely adds volume.
 
-SEA-LION — *Southeast Asian Languages In One Network* — began as an attempt to train open models for a region poorly represented in mainstream large language models. Its development has since moved through several distinct stages: pretraining from scratch, continued pretraining on stronger base models, larger and more deliberate multilingual mixtures, multi-stage post-training, and, most recently, distillation into smaller or faster models.
+SEA-LION — *Southeast Asian Languages In One Network* — began as an attempt to train open models for a region poorly represented in mainstream large language models. Its releases illustrate different choices, not a one-way shift from pretraining to distillation. This note follows the data recipes from v1 through v4.5. Later, the Nemotron v4.8 30B branch returned to continued pretraining, while the Qwen v5 27B branch used post-training.[26][27]
 
 The common thread is data. SEA-Pile supplied much of the regional pretraining material. But SEA-Pile is not a single frozen object, and it is not the whole training set. It has changed in scope, source format, filters, language coverage, token accounting and release status. Later SEA-LION models also mixed it with English, Chinese, code, curated corpora, licensed news, synthetic low-resource data and instruction data.
 
@@ -122,7 +122,7 @@ Those caveats are not footnotes. They are central properties of the corpus.
 
 SEA-Pile v2 was a new acquisition and processing effort, not merely an append to v1. The public card describes 24 Common Crawl snapshots from `CC-MAIN-2020-45` through `CC-MAIN-2024-18`, spanning October 2020 to April 2024.[3]
 
-The source-format change matters. Common Crawl publishes WARC files containing the raw crawl records, alongside WET files containing extracted plaintext and WAT files containing metadata.[17] Starting from WARC gives the pipeline more control over HTML extraction and page structure, but it also increases engineering cost. Boilerplate, navigation, malformed markup and encoding failures must be handled locally rather than inherited from a shared plaintext conversion.
+The SEA-LION paper identifies the v2 input as Common Crawl WARC records and names Trafilatura as an extraction tool.[1, §2.1] WARC records preserve the raw crawl; WET files instead supply extracted text, and WAT files supply metadata.[17] Starting from WARC lets the team choose how to handle boilerplate, navigation and malformed markup rather than inheriting the choices in a shared plaintext conversion.
 
 The public SEA-Pile v2 card reports 120 billion tokens, counted with the Gemma 3 tokenizer:
 
@@ -138,7 +138,7 @@ The public SEA-Pile v2 card reports 120 billion tokens, counted with the Gemma 3
 | Lao | 0.6B | 0.49% |
 | Burmese | 0.2B | 0.16% |
 
-The rounded language rows sum to 122 billion tokens, while the card separately states 120 billion. The difference may be rounding, but the card does not explain it.[3]
+The language rows sum to 122 billion tokens. The card gives 120 billion in its headline and calls this the “120B/122B” public release in its limitations section; it does not reconcile the figures.[3]
 
 The distribution is extremely uneven. Vietnamese and Indonesian together account for more than three quarters of the released tokens. The three smallest languages together contribute about 1.4 billion tokens, or a little over one per cent. Equal country representation is not the same as equal data availability.[3]
 
@@ -153,7 +153,7 @@ CCNet provides the underlying pattern: identify the language, normalize and dedu
 
 The practical gain in SEA-Pile v2 was not only fresher text, but greater control over extraction, filtering and regional quality decisions.
 
-There is one documentation point worth making explicit. The public SEA-Pile v2 card calls the released dataset a 120 billion-token **portion** and says expansion is planned.[3] The Qwen SEA-LION v4 card later refers to a “SEA-Pile v2 pretraining corpus of over one trillion tokens” across seven languages.[9] These figures should not be equated. It is plausible, but not publicly demonstrated, that the public release is a subset or version of that larger internal pool. Dataset names are useful labels, but reproducibility requires a snapshot, tokenizer, filters and manifest.
+The public SEA-Pile v2 release is not the trillion-token training pool. The dataset maintainers describe the 120B/122B-token release as the initial public portion and the larger pool as an internal expansion with additional crawls and unreleased sources.[3] The Qwen v4 card describes sampling approximately 100B tokens from that larger pool.[9] These accounts establish the distinction; they do not identify which public documents the model actually saw.
 
 ## What a SEA-Pile pipeline actually has to do
 
@@ -216,7 +216,7 @@ The correct question is not “Is this document clean?” It is “Clean for whi
 
 Even a perfectly cleaned corpus does not determine what a model learns. The mixture does.
 
-Suppose the inventory contains 50 billion Vietnamese tokens and 500 million Burmese tokens. Sampling them in proportion to inventory gives Vietnamese one hundred times as many updates. Sampling them equally repeats the Burmese material until memorization becomes a serious risk. The mixture designer must choose a point between those extremes.
+Suppose the inventory contains 50 billion Vietnamese tokens and 500 million Burmese tokens. Sampling in proportion to those counts gives Vietnamese one hundred times as many token exposures in expectation, not one hundred times as many optimizer updates: a batch can contain both languages. Sampling the two equally makes repeated exposure to the smaller Burmese corpus more likely at the same training budget.
 
 A common abstraction is temperature sampling:
 
@@ -238,7 +238,7 @@ There is no universally correct value. The choice depends on:
 
 The mixture must also reserve capacity for English, code and general knowledge. SEA-LION v3 is a clear example. Its published 200 billion-token mix allocated 20% to code and 25% to English. Chinese, Vietnamese and Indonesian each received 13%; Thai received 10%; Filipino-Malay-Tamil and Khmer-Lao-Burmese groupings received 3% each.[6][7]
 
-SEA-LION v4’s Gemma branch used a larger 500 billion-token sample: 10% code, 40% English, 9% Chinese, 8.5% each for Vietnamese, Indonesian and Thai, and 15.5% for the six-language group of Tagalog, Tamil, Malay, Khmer, Lao and Burmese. Sources included SEA-Pile v1 and v2, FineWeb2, non-Common-Crawl material, WangChanBERTa, Dolma and a 0.5% synthetic component for Khmer.[8]
+SEA-LION v4’s Gemma branch used a larger 500 billion-token sample: 10% code, 40% English, 9% Chinese, 8.5% each for Vietnamese, Indonesian and Thai, and 15.5% for the six-language group of Tagalog, Tamil, Malay, Khmer, Lao and Burmese. Sources included SEA-Pile v1 and v2, FineWeb2, non-Common-Crawl material, WangChanBERTa, Dolma and synthetic Khmer data. The card does not give a separate Khmer row from which to calculate its share.[8]
 
 These tables show why corpus size alone is not a model recipe. The same SEA-Pile can produce different models under different source weights, tokenizers and training durations.
 
@@ -470,7 +470,7 @@ SEA-LION’s central lesson is not that Southeast Asia needs a bigger pile of te
 
 [1] https://aclanthology.org/2025.ijcnlp-long.30/ — Ng, R. et al. (2025), *SEA-LION: Southeast Asian Languages in One Network*; primary paper for v3 data mixtures, optimization, post-training and evaluation.
 [2] https://huggingface.co/datasets/aisingapore/SEA-PILE-v1/blob/a98d31495e0bf411e4142afb705cd0dd5b4b0074/README.md — AI Singapore’s SEA-Pile v1 dataset card at the reviewed revision; source composition, unique-token counts, sampling multipliers, release scope and limitations.
-[3] https://huggingface.co/datasets/aisingapore/SEA-PILE-v2/blob/561cda5efecc51f0c0e921a5a6931ba2a5767c6c/README.md — AI Singapore’s SEA-Pile v2 dataset card at the reviewed revision; crawl range, processing method, language totals, license and limitations.
+[3] https://huggingface.co/datasets/aisingapore/SEA-PILE-v2/blob/77573cc84631412a781daa8e6f72cf322d4207f0/README.md — AI Singapore’s SEA-Pile v2 dataset card; summary statistics, crawl processing and the public-subset clarification under Limitations.
 [4] https://github.com/aisingapore/sealion/blob/0a83be10549b718c904302568c4113551a959278/models/sea-lion-v1/sea-lion-v1.md — SEA-LION v1 documentation at repository commit `0a83be1`; architecture, context length, tokenizer and training-data account.
 [5] https://github.com/aisingapore/sealion/blob/0a83be10549b718c904302568c4113551a959278/models/sea-lion-v2/sea-lion-v2.md — SEA-LION v2 documentation; starting checkpoint, 48B-token mixture, optimizer and hardware.
 [6] https://github.com/aisingapore/sealion/blob/0a83be10549b718c904302568c4113551a959278/models/sea-lion-v3/gemma-sea-lion-v3-9B.md — Gemma SEA-LION v3 9B documentation; mixture, hardware, tokenizer and post-training account.
@@ -480,7 +480,7 @@ SEA-LION’s central lesson is not that Southeast Asia needs a bigger pile of te
 [10] https://github.com/aisingapore/sealion/blob/0a83be10549b718c904302568c4113551a959278/models/sea-lion-v4.5/gemma-sea-lion-v4.5.md — Gemma SEA-LION v4.5 documentation; teacher distillation and reported 8.54M-pair training set, with lineage and method inconsistencies discussed in the note.
 [11] https://github.com/aisingapore/sealion/blob/0a83be10549b718c904302568c4113551a959278/models/sea-lion-v4.5/qwen-sea-lion-v4.5.md — Qwen SEA-LION v4.5 documentation; teacher-student distillation, model merging and tool-use specialization.
 [12] https://huggingface.co/datasets/aisingapore/SEA-Instruct-2602/blob/db7ffdd92ce4e1740de14206da72b6f799790a07/README.md — SEA-Instruct-2602 dataset card at the reviewed revision; prompt tagging, response generation, revision, fields, language counts and license.
-[13] https://aclanthology.org/2025.findings-acl.636/ — Ng, R. et al. (2025), *SEA-HELM: Southeast Asian Holistic Evaluation of Language Models*; original evaluation scope, localization practice and cultural diagnostics.
+[13] https://aclanthology.org/2025.findings-acl.636/ — Susanto, Y. et al. (2025), *SEA-HELM: Southeast Asian Holistic Evaluation of Language Models*; original evaluation scope, localization practice and cultural diagnostics.
 [14] https://aclanthology.org/2020.lrec-1.494/ — Wenzek, G. et al. (2020), *CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data*; language identification, normalization, deduplication and perplexity filtering.
 [15] https://aclanthology.org/2021.naacl-main.41/ — Xue, L. et al. (2021), *mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer*; mC4 construction and multilingual sampling context.
 [16] https://aclanthology.org/2024.emnlp-demo.45/ — Dou, L. et al. (2024), *Sailor: Open Language Models for South-East Asia*; regional filtering, code-switching and continued-pretraining mixture design.
@@ -493,7 +493,10 @@ SEA-LION’s central lesson is not that Southeast Asia needs a bigger pile of te
 [23] https://github.com/aisingapore/sealion/blob/0a83be10549b718c904302568c4113551a959278/models/sea-lion-v3.5/llama-sea-lion-v3.5-70B.md — Llama SEA-LION v3.5 70B instruction pool, reasoning traces and thinking toggle.
 [24] https://aclanthology.org/2022.acl-long.577/ — Lee, K. et al. (2022), *Deduplicating Training Data Makes Language Models Better*; duplication, memorized emission and benchmark overlap.
 [25] https://opendatacommons.org/licenses/by/1-0/ — Open Data Commons Attribution License v1.0; database rights and the distinction between database and content rights.
+[26] https://huggingface.co/aisingapore/Nemotron-SEA-LION-v4.8-30B-A3B-Base/blob/eaef0f2987feed24c426014e75676f85264805b3/README.md — 30B branch model description; 150B tokens of continued pretraining.
+[27] https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-27B/blob/47cf8c8f3a406762c9d0ce2b0615d34855c9131a/README.md — 27B branch model description; post-training from Qwen3.8-27B.
 
 ## Change history
 
+- **2026-12-19 — v1.1:** Corrected the first author of the SEA-HELM paper, distinguished the public v2 dataset from its internal expansion, qualified the Khmer share, and dated the training history against two later branches.
 - **2026-08-05 — v1.0:** Initial reviewed version, checked against current public sources and pinned repository revisions.

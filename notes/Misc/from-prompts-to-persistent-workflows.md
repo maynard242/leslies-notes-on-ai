@@ -4,9 +4,9 @@ description: "A practical map of six capabilities that move AI from a one-off ch
 kind: "guide"
 section: "Misc"
 published: "2026-07-28"
-updated: "2026-07-28"
+updated: "2026-12-19"
 checked: "2026-07-28"
-version: "1.0"
+version: "1.1"
 status: "Reviewed"
 topics:
   - AI adoption
@@ -20,7 +20,7 @@ order: 1
 
 **AI becomes more useful when a question becomes a job—but every increase in capability should come with a clearer control boundary.**
 
-[Claude in Action](https://claude-in-action.vercel.app) is a tutorial built around six increasingly capable ways to work with Claude: reasoning over context, tool use, long context, connected data, background and parallel work, and reusable agents. This note keeps the transferable operating lesson. It is not a product comparison, a claim about any vendor's current features, or a prescription to automate every task.
+This note distils the six general-use acts in the original edition of [Leslie Teo’s *Claude in Action*](https://github.com/maynard242/harnesses-in-action/blob/70a84eda1885a0d2e2eee912c35fc10a3c902370/content/runsheet.md#L15-L30): reasoning over context, tool use, long context, connected data, background and parallel work, and reusable agents. It is not a product comparison, a claim about any vendor's current features, or a prescription to automate every task.
 
 The useful shift is from asking a model for an answer to designing a bounded piece of work: what information it may use, what it should produce, what it may change, how it is checked, and when a person takes over.
 
@@ -54,6 +54,8 @@ The sequence matters because each addition widens either the model's view of the
 
 The tutorial's most useful operational insight is that the human role changes rather than disappears. The person sets the question, constraints, and decision rule; the system does bounded work; the person reviews consequential output or approves consequential action.
 
+The controls below are this note’s recommendations. A tool that supports scheduling or reuse does not necessarily enforce a budget, cancellation, acceptance checks, or human approval.
+
 | If you add… | Also define… |
 |---|---|
 | **More context** | What may be shared, what is missing, and what the model must not infer as fact. |
@@ -78,9 +80,10 @@ Do not force an AI workflow onto work that is faster to do yourself than to spec
 
 ## Sources and verification
 
-- [Claude in Action](https://claude-in-action.vercel.app) — Leslie Teo's tutorial, accessed 28 July 2026. Primary source for the six-capability teaching arc and its practical examples. Product-specific descriptions, pricing, and vendor claims were intentionally not carried into this vendor-neutral note.
+- [Claude in Action, original six-act outline](https://github.com/maynard242/harnesses-in-action/blob/70a84eda1885a0d2e2eee912c35fc10a3c902370/content/runsheet.md#L15-L30) — Leslie Teo’s teaching sequence. Product-specific descriptions, pricing, and vendor claims were intentionally not carried into this vendor-neutral note. The [portfolio example](https://github.com/maynard242/harnesses-in-action/blob/70a84eda1885a0d2e2eee912c35fc10a3c902370/content/workflows/04.md#L9-L22) ends with a recommendation, not a trade.
 - [Harnesses](/notes/harnesses) — related reference on why agent behavior belongs to a model–harness–environment configuration, and on the control, verification, and approval layers that make longer-running workflows safe enough to operate.
 
 ## Change history
 
+- **2026-12-19 — v1.1:** Replaced the unavailable tutorial deployment with the original six-act outline and distinguished recommended controls from product guarantees.
 - **28 July 2026 — v1.0:** Initial reviewed distillation of *Claude in Action* into a vendor-neutral guide for identifying, designing, and controlling increasingly capable AI workflows.

@@ -5,9 +5,9 @@ kind: "guide"
 section: "Misc"
 status: "Reviewed"
 published: "2026-08-24"
-updated: "2026-08-24"
+updated: "2026-12-19"
 checked: "2026-08-24"
-version: "1.1"
+version: "1.2"
 topics:
   - AI adoption
   - AI agents
@@ -33,13 +33,13 @@ Host gpu-lab
   IdentitiesOnly yes
 ```
 
-Verify a new host key through an independent channel before accepting it. `StrictHostKeyChecking` controls what the client does with unknown or changed keys. Do not disable host checking to make a warning disappear. `ssh-keyscan` discovers public host keys, but does not authenticate them. Compare a fingerprint supplied through a trusted, independent path, for example with `ssh-keygen -l -f`. [ssh_config](https://man.openbsd.org/ssh_config), [ssh-keyscan](https://man.openbsd.org/ssh-keyscan), and [ssh-keygen](https://man.openbsd.org/ssh-keygen).
+Verify a new host key through an independent channel before accepting it. `StrictHostKeyChecking` controls what the client does with unknown or changed keys. Do not disable host checking to make a warning disappear. `ssh-keyscan` discovers public host keys, but does not authenticate them. If the collected public host key is in `host-key.pub`, display its fingerprint with `ssh-keygen -l -f host-key.pub`. Compare that fingerprint with the one supplied through the trusted, independent channel. [ssh_config](https://man.openbsd.org/ssh_config), [ssh-keyscan](https://man.openbsd.org/ssh-keyscan), and [ssh-keygen](https://man.openbsd.org/ssh-keygen#l).
 
 Use `ProxyJump` when a bastion is the intended network path. Leave agent forwarding off unless a specific remote workflow requires it and its consequences are understood. Forwarded credentials enlarge the trust boundary.
 
 ## Choose an editor and workspace
 
-Cursor, VS Code, Neovim, or another editor can be the review surface. The control boundary is elsewhere: SSH host identity, repository state, explicit commands, and human review. Cursor remains an optional vendor-coupled editor and agent, not a universal default.
+VS Code, Neovim, or another editor can be the review surface. The control boundary is elsewhere: SSH host identity, repository state, explicit commands, and human review.
 
 ## Explicit forwarding
 
@@ -55,11 +55,15 @@ ssh -N \
 
 This exposes a remote Jupyter service on local `127.0.0.1:8888` and TensorBoard on local `127.0.0.1:6006`, if those services are listening on the remote loopback addresses. It does not publish them to the network, start them, authenticate them, or prove that they are safe.
 
+[`ExitOnForwardFailure=yes`](https://man.openbsd.org/ssh_config#ExitOnForwardFailure) checks that SSH could set up the listeners, not that a dashboard is reachable through them.
+
 Connection liveness is not process persistence. SSH keepalives only detect connections. Herdr is a persistent terminal workspace whose server owns real pane processes and gives agent-aware lifecycle visibility. Start it in the project you intend to inspect:
 
 ```sh
 cd ~/project && herdr
 ```
+
+If the default Herdr session already exists, this reattaches to it. Confirm the active workspace and pane directory before issuing project commands.
 
 Detaching and reattaching preserves live processes, but a full Herdr server restart does not preserve arbitrary processes. It restores layout and may conditionally resume supported native agent sessions. Neither Herdr nor SSH survives a host reboot. Herdr is appropriate when remote jobs, logs, tests, or coding agents need coordinated terminal visibility. Use a scheduler or supervisor for managed compute. Do not use `herdr server stop` as a reset because it ends the session's pane processes. [Herdr concepts](https://herdr.dev/docs/concepts/), [agents](https://herdr.dev/docs/agents/), and [session state](https://herdr.dev/docs/session-state/)
 
@@ -113,9 +117,9 @@ Then record the resolved revision, file set, and destination. A named branch or 
 
 Use direnv only for reviewed, executable environment code. It is not a secret manager. Do not approve an unfamiliar `.envrc` without reading it, and do not put long-lived credentials in repository environment files. [direnv](https://direnv.net/)
 
-## Cursor is adjacent, not foundational
+## Grok Build is optional
 
-Cursor is an optional vendor-coupled editor and agent that can edit files and run terminal commands. It is not a terminal primitive, SSH replacement, or reproducibility system. Its approval prompts are not a security boundary. Privacy Mode is not the same claim as local-only execution. Read the product and security documentation before applying it to proprietary code, credentials, remote hosts, or regulated data. [Cursor Agent](https://cursor.com/docs/agent/overview), [agent security](https://cursor.com/docs/agent/security), and [privacy](https://cursor.com/help/security-and-privacy/privacy).
+The [Grok Build agent](https://docs.grok.com/build/agents-window/agent/overview.md) can edit files and run terminal commands. Before giving it access to a remote repository, review its [approval settings](https://docs.grok.com/build/agents-window/agent/security.md): ordinary workspace edits can be saved without prompting. According to the vendor’s [privacy documentation](https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy.md), Privacy Mode limits training use; prompts and code context can still be sent to model providers.
 
 ## Small-environment checklist
 
@@ -140,9 +144,10 @@ This is enough to make the next decision inspectable without pretending that eve
 - [rsync manual](https://download.samba.org/pub/rsync/rsync.1): transfer syntax and deletion caveats.
 - [uv project sync](https://docs.astral.sh/uv/concepts/projects/sync/): project environment synchronization.
 - [Hugging Face downloads](https://huggingface.co/docs/huggingface_hub/guides/download): revision selection and dry runs.
-- [Cursor security documentation](https://cursor.com/docs/agent/security): product-specific boundary, not a general security model.
+- [Grok Build agent security](https://docs.grok.com/build/agents-window/agent/security.md): vendor-described file and terminal permissions, not a general security model.
 
 ## Change history
 
+- **2026-12-19 — v1.2:** Completed the host-key fingerprint example, clarified what a forward and a Herdr attach establish, and updated the optional agent’s permissions and privacy references.
 - 2026-08-24, v1.1: Added bounded Herdr persistence and lifecycle guidance.
 - 2026-08-24, v1.0: Initial reviewed candidate.

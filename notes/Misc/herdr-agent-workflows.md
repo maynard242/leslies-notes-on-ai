@@ -4,9 +4,9 @@ description: "A practical guide to using Herdr as a persistent terminal workspac
 kind: "guide"
 section: "Misc"
 published: "2026-08-24"
-updated: "2026-08-24"
+updated: "2026-12-19"
 checked: "2026-08-24"
-version: "1.0"
+version: "1.1"
 status: "Reviewed"
 topics:
   - AI agents
@@ -26,6 +26,7 @@ owns scope, review, approvals, and external actions. See the [concepts](https://
 
 This guide is written against the [v0.8.2 release](https://github.com/herdrdev/herdr/releases/tag/v0.8.2). Treat the
 installed release and its documentation as the authority for commands and integration behavior.
+Neither installation example pins v0.8.2. Check `herdr -V` before relying on release-specific behavior.
 
 ## 1. Install Herdr and use the first 10 minutes well
 
@@ -56,7 +57,7 @@ herdr
 ```
 
 Herdr attaches to, or starts, its default background session. Detaching the client keeps the server and its panes alive.
-Use `Ctrl+B`, then `Q`, or close the client terminal, then return with `herdr`. This is different from a full server
+Use `Ctrl+B`, then lowercase `q`, or close the client terminal, then return with `herdr`. This is different from a full server
 restart. A restart restores layout and saved session shape, but it does not preserve arbitrary shell, server, test, or
 agent processes. Native session restore may resume eligible supported agent conversations when a current integration
 supplied a session reference. Read [session state and restore](https://herdr.dev/docs/session-state/) before relying on
@@ -78,7 +79,7 @@ and reattach. Learn persistence before adding orchestration.
 
 | Term | Meaning | Practical use |
 |---|---|---|
-| Session | A persistent server namespace | Fully separate runtime environments |
+| Session | A persistent Herdr server namespace | Separate groups of workspaces, not a security boundary |
 | Workspace | A project container for tabs, panes, and agents | One repository or investigation |
 | Tab | A layout inside a workspace | `work`, `review`, `tests`, or `logs` |
 | Pane | A real terminal | A shell, agent, test runner, or server |
@@ -102,22 +103,21 @@ A state is an attention signal, not a quality judgment. `done` is not approval. 
 Screen-manifest detection is useful, but new prompts, wrappers, and terminal changes can make classification fallible.
 Use `herdr agent explain <target>` and read the pane when state and reality disagree.
 
-## 3. Start Codex or Claude Code and add restore integration
+## 3. Set up restore before starting Codex or Claude Code
 
-Start the agent in a Herdr pane:
+Initialize the chosen agent’s config directory if needed. From a shell, install its integration and check its status:
+
+```sh
+herdr integration install codex  # or: herdr integration install claude
+herdr integration status
+```
+
+Then start a fresh session of that agent in a Herdr pane so the integration can report its session identity:
 
 ```sh
 codex
 # or
 claude
-```
-
-Install the matching official integration:
-
-```sh
-herdr integration install codex
-herdr integration install claude
-herdr integration status
 ```
 
 For Codex and Claude Code, the integration contributes session identity for restore. Their working, blocked, idle, and
@@ -161,6 +161,8 @@ several agents edit the same files, expect coordination cost and merge conflicts
 
 ### Blocked-agent triage
 
+`reviewer` must already be a live named agent. For an agent started manually in a pane, use its pane ID instead.
+
 ```sh
 herdr agent wait reviewer --until blocked --timeout 120000
 herdr agent read reviewer --source recent-unwrapped --lines 80
@@ -172,13 +174,15 @@ approval. The approval boundary belongs to a named human owner.
 ### Long-running work beside an agent
 
 Use a pane for raw terminal work such as tests, a dev server, logs, or a watcher. Keep it separate from the agent pane.
+Replace `w1:p3` below with the ID returned for your test pane.
 
 ```sh
 herdr pane run w1:p3 "npm test"
 herdr pane wait-output w1:p3 --regex "passed|failed" --timeout 120000
 ```
 
-Pane commands control terminals. Agent commands control recognized agents and their lifecycle. See
+`wait-output` can match old scrollback. A `passed` or `failed` match is not proof that this invocation finished;
+check this run’s output and exit status. Pane commands control terminals. Agent commands control recognized agents and their lifecycle. See
 [agent automation](https://herdr.dev/docs/agent-automation/).
 
 ## 6. The operating skill and its boundary
@@ -205,11 +209,11 @@ herdr --skill
 
 The required preflight is exact:
 
-```text
-HERDR_ENV=1
+```sh
+test "${HERDR_ENV:-}" = 1
 ```
 
-When it is absent, the operating skill should stop and say that it is not in a Herdr-managed pane. This is a guardrail.
+If the check fails, stop. Do not set the variable to make it pass. This is a guardrail.
 It is not authentication, authorization, or a sandbox. It does not grant broad control of a machine, other sessions,
 remote hosts, or external systems.
 
@@ -228,7 +232,7 @@ Creation and split responses return JSON. Parse them instead of predicting IDs.
 ```sh
 created=$(herdr workspace create --cwd "$PWD" --label api --no-focus)
 pane_id=$(printf '%s\n' "$created" | jq -r '.result.root_pane.pane_id')
-split=$(herdr pane split "$pane_id" --direction right --no-focus)
+split=$(herdr pane split "$pane_id" --direction right --cwd "$PWD" --no-focus)
 review_pane=$(printf '%s\n' "$split" | jq -r '.result.pane.pane_id')
 herdr agent start reviewer --kind codex --pane "$review_pane"
 herdr agent prompt reviewer "Review the current diff and report actionable findings." --wait --timeout 120000
@@ -263,7 +267,7 @@ needs to propose a fix should report it or receive a new, explicit implementatio
 
 ### Remote modes
 
-Start with SSH:
+Check plain SSH first, then return to the local shell before choosing a mode:
 
 ```sh
 ssh workbox
@@ -273,7 +277,8 @@ Then choose one mode from [persistence and remote access](https://herdr.dev/docs
 
 - SSH-first: connect to the host, run `herdr` there, and operate entirely on that host.
 - Remote controller: run `herdr --remote workbox` locally. Your local client attaches through SSH to the remote server
-  and streams its UI back.
+  and streams its UI back. This is not a read-only attach: it may prompt to install a remote binary or require a server
+  restart. On a shared host, get the owner’s approval for either action.
 - Observer: use a read-only terminal observer when a bridge needs rendered terminal frames but must not own input or
   resize.
 
@@ -292,8 +297,8 @@ recovery plan. See [session state](https://herdr.dev/docs/session-state/).
 
 Use the CLI for shell scripts, ordinary orchestration, and debugging. It is the simpler and more stable starting layer.
 Use the [Socket API](https://herdr.dev/docs/socket-api/) only when building a protocol client, maintaining a local cache
-from event subscriptions, or requiring direct request and response control. Generate and validate against the schema
-from the installed binary:
+from event subscriptions, or requiring direct request and response control. The first command prints the installed
+binary’s schema; the second reads live session state:
 
 ```sh
 herdr api schema --json
@@ -310,7 +315,7 @@ present. Use `HERDR_BIN_PATH`, `HERDR_PANE_ID`, a stable `--source`, and explici
 agent exits. See [integrations](https://herdr.dev/docs/integrations/).
 
 ```sh
-if [ "${HERDR_ENV:-}" = "1" ] && [ -n "${HERDR_PANE_ID:-}" ]; then
+if [ "${HERDR_ENV:-}" = "1" ] && [ -n "${HERDR_PANE_ID:-}" ] && [ -x "${HERDR_BIN_PATH:-}" ]; then
   "$HERDR_BIN_PATH" pane report-agent "$HERDR_PANE_ID" \
     --source custom:docs-bot \
     --agent docs-bot \
@@ -341,11 +346,11 @@ CLIs you intend to use.
 
 ### Hermes restore-version discrepancy
 
-The current [session-state page](https://herdr.dev/docs/session-state/) lists Hermes Agent integration version `2` as
-the native restore minimum. The release-pinned v0.8.2 material and the supplied integration audit identify the shipped
-current Hermes integration as version `5`. Do not generalize from either number alone. Check the installed release’s
-bundled integration and run `herdr integration status`; then use the version requirement documented for the exact
-release you operate. Treat the discrepancy as a documentation conflict until the project resolves it.
+In v0.8.2 the [restore table](https://github.com/herdrdev/herdr/blob/v0.8.2/docs/next/website/src/content/docs/session-state.mdx#L66-L87)
+lists Hermes integration `2`; the [integrations guide](https://github.com/herdrdev/herdr/blob/v0.8.2/docs/next/website/src/content/docs/integrations.mdx#L92-L94)
+calls for `5`, and the [shipped plugin](https://github.com/herdrdev/herdr/blob/v0.8.2/src/integration/assets/hermes/__init__.py#L1-L5)
+declares version `5`. This does not establish which minimum is enforced. Install the bundled integration, check
+`herdr integration status`, and test restore in a disposable session before relying on it.
 
 ## 10. Seven-day progression and capstone
 
@@ -387,3 +392,7 @@ approved the next action?
 - [Troubleshooting](https://herdr.dev/docs/troubleshooting/)
 - [Agent skill](https://herdr.dev/docs/agent-skill/)
 - [Release-pinned v0.8.2 operating skill](https://raw.githubusercontent.com/herdrdev/herdr/v0.8.2/skills/herdr/SKILL.md)
+
+## Change history
+
+- **2026-12-19 — v1.1:** Corrected v0.8.2 setup, pane targeting and preflight examples; documented remote side effects and the conflicting Hermes restore requirements.

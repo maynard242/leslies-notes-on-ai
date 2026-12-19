@@ -10,9 +10,9 @@ topics:
   - "cultural evaluation"
   - "Southeast Asia"
 published: "2026-07-29"
-updated: "2026-07-29"
+updated: "2026-12-19"
 checked: "2026-07-29"
-version: "1.0"
+version: "1.1"
 status: "Reviewed"
 order: 3
 ---
@@ -160,7 +160,7 @@ A strong diagnostic dataset records phenomenon labels, source grammar or linguis
 
 ### 3.4 SEA Culture
 
-The suite incorporates culture-focused evaluation, including **KALAHI** for Filipino cultural knowledge, and integrates regional resources under the broader SEA-HELM framework. A later addition, **SEA-NLI**, is the first culture-competency task with region-wide coverage rather than a single-language one: its prompts explicitly instruct the model to answer "as a native speaker who understands the culture, social norms, and daily life" of the relevant Southeast Asian society, scored for the implied meaning rather than the literal one, with a separate "hard" subset for harder cases.
+The suite incorporates culture-focused evaluation, including **KALAHI** for Filipino cultural knowledge, and integrates regional resources under the broader SEA-HELM framework. A later addition, **SEA-NLI**, covers all seven languages in the v1.3.0 default task configuration, rather than just one: its prompts explicitly instruct the model to answer "as a native speaker who understands the culture, social norms, and daily life" of the relevant Southeast Asian society, scored for the implied meaning rather than the literal one, with a separate "hard" subset for harder cases.
 
 Culture tasks should avoid two traps:
 
@@ -191,11 +191,11 @@ This distinction is important when citing SEA-HELM.
 
 The 2025 paper describes five languages and the original task suite. The repository’s June 2026 README documents subsequent expansion. By January 2026, SEA-HELM had added Malay and Burmese and announced task additions for Lao and Khmer; it also added knowledge and vision categories and moved to eight-run leaderboard evaluation. The June 2026 update added English and long-context evaluations, SEA Safeguard Bench, criteria-based judges, and code evaluation infrastructure.
 
-The live suite now has broader coverage than the paper, but not every announced language has every task. At the reviewed commit, the default `seahelm` task configuration schedules Indonesian, Vietnamese, Thai, Tamil, Filipino, Malay, and Burmese—not Lao or Khmer. The two are not symmetric gaps: the configuration's own supported-language comment lists Khmer as a target the suite is built to reach, while Lao is not listed at all. Treat both as announced or partial coverage unless separately configured, and keep missing cells visible.
+At the August v1.3.0 commit, the default [`seahelm` task configuration](https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/task_config.yaml) schedules Indonesian, Vietnamese, Thai, Tamil, Filipino, Malay, and Burmese—not Lao or Khmer. Announced datasets and a language listed in a configuration comment do not establish that the default runner evaluates it.
 
 This is a strength. A regional benchmark should grow through language experts and community contributions. It also creates a versioning obligation: every published score needs the SEA-HELM commit, dataset revisions, task list, prompt configuration, model endpoint or checkpoint, and judge version.
 
-The repository’s current [score-calculation specification](https://github.com/aisingapore/SEA-HELM/blob/7b0c61944d058ec50b18ff47ab38e3172c7b1729/docs/score_calculations.md) is unusually explicit. It uses eight independent runs per model, draws 30 bootstrap replicates from those runs, and uses model-specific generation defaults where available. For applicable tasks, it presents native-language prompts zero-shot to instruction/reasoning models and five-shot to base models; enabling `--base_model` also disables MT-Bench. Scores are normalized against a task baseline, then aggregated from task to competency, language, and overall SEA levels. The spec's own competency list is already behind its config: it names seven competencies and omits Knowledge, even though tasks such as Global MMLU Lite and a Thai knowledge exam are scheduled under a `knowledge` competency in the same repository. These are defensible choices, not neutral facts of nature. Model-specific decoding and different adaptation regimes for base and instruction checkpoints remain part of the measured configuration.
+The [July score specification](https://github.com/aisingapore/SEA-HELM/blob/7b0c61944d058ec50b18ff47ab38e3172c7b1729/docs/score_calculations.md) described eight independent runs, 30 bootstrap draws from those runs, and clustered standard errors at task level. The [August v1.3.0 specification](https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/docs/score_calculations.md) keeps eight runs but averages scores for each question first, then bootstraps questions rather than runs (see Section 8). It uses model-specific generation defaults where available and, for applicable tasks, native-language prompts zero-shot for instruction/reasoning models and five-shot for base models. Normalized task scores are averaged up the competency and language hierarchy replicate by replicate. The overall mean over all languages present is distinct from the SEA-only mean.
 
 ## 5. The evaluation pipeline creates the score
 
@@ -257,7 +257,7 @@ One metric should not stand in for another. A fluent unsafe answer can score wel
 
 ## 6. LLM-as-a-judge: useful, not ground truth
 
-The current SEA-HELM README advertises `gpt-4.1-2025-04-14` for MT-Bench judging, but the task actually scheduled by the default configuration is `mt-bench-judge`, whose own config pins a different model: the self-hosted, open-weights `openai/gpt-oss-120b`, served via vLLM at high reasoning effort. A third document in the same repository, the dataset reference, names a third judge again for a related win-rate comparison. Three places in one repository name three different judges for the same evaluation. That is not a case for "pinning the judge version is good practice" — the repository already does that, in triplicate, inconsistently. It is the sharper version of this note's own thesis: a score is produced by a pipeline, and the pipeline has to be inspected, not assumed from the README.
+At v1.3.0, two MT-Bench task names denote different measurements. The [`mt-bench` configuration](https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/multi_turn/mt_bench/config.yaml) uses `gpt-4.1-2025-04-14` for pairwise judging and reports a weighted win rate. The [default `seahelm` schedule](https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/task_config.yaml) instead selects [`mt-bench-judge`](https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/multi_turn/mt_bench_judge/config.yaml) for six languages: it scores answers against criteria with `openai/gpt-oss-120b` via vLLM at high reasoning effort, and averages the criteria scores. The [dataset reference](https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/docs/datasets_and_prompts.md) describes a separate win rate against `gpt-3.5-turbo-0125`, judged by `gpt-4-1106-preview`. That reference does not identify the judge for the default criteria score. Report the task ID and metric alongside the judge.
 
 Judge models introduce several risks:
 
@@ -302,7 +302,7 @@ A good report shows at least:
 - missing cells;
 - uncertainty across items and runs.
 
-Do not fill missing tasks with zero; that confuses lack of evaluation with model failure. Do not silently drop missing tasks either; that makes incomplete models look stronger. Report coverage next to score. SEA-HELM itself has a concrete missing cell worth naming rather than treating as abstract risk: its default configuration disables multi-turn chat scoring for Burmese, so a Burmese SEA row currently carries no MT-Bench-style score at all.
+Do not fill missing tasks with zero; that confuses lack of evaluation with model failure. Do not silently drop missing tasks either; that makes incomplete models look stronger. Report coverage next to score. SEA-HELM itself has a concrete missing cell worth naming rather than treating as abstract risk: its v1.3.0 default configuration disables multi-turn chat scoring for Burmese, so a Burmese SEA row in that configuration carries no MT-Bench-style score at all.
 
 Normalising different metrics to a common scale can aid visualisation, but it does not make a one-point change equally meaningful across tasks. Leaderboard order should not replace the scorecard.
 
@@ -319,7 +319,7 @@ For item-level metrics, bootstrap confidence intervals are often straightforward
 
 For paired model comparison, resample paired item outcomes so that the test uses the same questions. For multiple stochastic runs, report mean, standard deviation, and the run configuration. If prompts or judges vary, treat them as additional sources of variance rather than pooling them silently.
 
-Item-level bootstrapping is not the only defensible choice, and it is not what SEA-HELM itself uses at the task level: its score specification computes clustered standard errors following Miller (2024), treating runs as the resampling unit rather than items. Bootstrapping over items and clustering over runs answer different questions — one about item-sampling uncertainty, one about run-to-run variance — and a report that only does one should say which.
+In [SEA-HELM v1.3.0](https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/docs/score_calculations.md), each task has 2,000 bootstrap replicates. Generative tasks resample prompts with replacement; multiple-choice tasks resample within each gold class, preserving class counts. The reported 95% interval uses the 2.5th and 97.5th percentiles. Because each question’s score was averaged across runs before resampling, this interval measures sensitivity to the questions sampled. It is not the spread of eight independent runs and should not be read as interchangeable with July’s run-based procedure.
 
 A difference of 0.3 percentage points on one run may be noise. A five-point gain confined to a contaminated dataset may also be meaningless. Statistical significance does not establish practical value; pair it with error analysis and effect size.
 
@@ -470,9 +470,9 @@ SEA-HELM’s strategic importance follows from this. Without a regional evaluati
 ## Sources
 
 - Susanto, Y. et al. (2025), [*SEA-HELM: Southeast Asian Holistic Evaluation of Language Models*](https://arxiv.org/abs/2502.14301) — primary paper for the original five-language, five-pillar suite.
-- AI Singapore, [SEA-HELM repository at the reviewed commit](https://github.com/aisingapore/SEA-HELM/tree/7b0c61944d058ec50b18ff47ab38e3172c7b1729) and [SEA-HELM leaderboard](https://leaderboard.sea-lion.ai/) — checked 2026-07-29, still the current tip of the default branch; the repository supports the post-paper language, task, judge, and multi-run updates.
+- AI Singapore, [July scoring protocol](https://github.com/aisingapore/SEA-HELM/blob/7b0c61944d058ec50b18ff47ab38e3172c7b1729/docs/score_calculations.md), [August v1.3.0 scoring protocol](https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/docs/score_calculations.md), and [SEA-HELM leaderboard](https://leaderboard.sea-lion.ai/) — the pinned specifications, not the live leaderboard, establish the two resampling procedures.
 - Liang, P. et al. (2023), [*Holistic Evaluation of Language Models*](https://arxiv.org/abs/2211.09110) — framework for multi-scenario, multi-metric, transparent evaluation.
-- Miller, E. (2024), [*Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations*](https://arxiv.org/abs/2411.00640) — clustered standard-error method SEA-HELM's own score specification uses for run-level uncertainty.
+- Miller, E. (2024), [*Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations*](https://arxiv.org/abs/2411.00640) — clustered standard-error method cited by the July specification; not the v1.3.0 question bootstrap.
 - Singh, S. et al. (2024), [*Global MMLU: Understanding and Addressing Cultural and Linguistic Biases in Multilingual Evaluation*](https://arxiv.org/abs/2412.03304) — evidence on translation and cultural bias in multilingual knowledge tests.
 - Bandarkar, L. et al. (2024), [*The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants*](https://arxiv.org/abs/2308.16884) — controlled cross-language reading-comprehension comparison.
 - Myung, J. et al. (2024), [*BLEnD: A Benchmark for LLMs on Everyday Knowledge in Diverse Cultures and Languages*](https://arxiv.org/abs/2406.09948) — native-annotated everyday cultural knowledge.
@@ -481,4 +481,5 @@ SEA-HELM’s strategic importance follows from this. Without a regional evaluati
 
 ## Change history
 
+- **2026-12-19 — v1.1:** Distinguished July and v1.3.0 uncertainty estimates and separated pairwise MT-Bench judging from criteria scoring.
 - **2026-07-29 — v1.0:** Initial reviewed version, checked against current public sources.

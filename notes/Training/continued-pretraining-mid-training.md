@@ -10,9 +10,9 @@ topics:
   - "SEA-LION"
   - "multilingual models"
 published: "2026-07-29"
-updated: "2026-08-10"
+updated: "2026-12-19"
 checked: "2026-08-10"
-version: "1.1"
+version: "1.2"
 status: "Reviewed"
 order: 2
 ---
@@ -192,7 +192,7 @@ It reduces the dominance of high-resource languages. But the effective distribut
 
 Synthetic data can fill gaps in instruction formats, translation pairs, reasoning traces, and low-resource languages. It can also spread the teacher’s cultural defaults, factual errors, and linguistic awkwardness.
 
-SEA-LION v4 provides a concrete example. The [Gemma-SEA-LION v4 model card](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B) reports that 0.5% of its mixture was synthetically generated data for low-resource Khmer. That is a reasonable targeted intervention. It should be labeled, evaluated by native speakers, and prevented from overwhelming natural text.
+SEA-LION v4 provides a concrete example. The [Gemma-SEA-LION v4 model card](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B) reports using synthetic data for Khmer. Its language table groups Khmer with five other languages, so it does not establish a separate Khmer share of the mixture. That is a reasonable targeted intervention. It should be labeled, evaluated by native speakers, and prevented from overwhelming natural text.
 
 Use synthetic data where its marginal value is clear. Do not treat volume as evidence of coverage.
 
@@ -302,23 +302,23 @@ The specific outcome is less important than the process. The team did not assume
 
 ### 8.4 v4: larger CPT runs and language-specific interventions
 
-The [Gemma-SEA-LION v4 27B card](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B) reports 500 billion CPT tokens. Its listed mixture includes English, code, Chinese, and multiple Southeast Asian languages, with data cleaning and synthetic augmentation for Khmer. The [Qwen-SEA-LION v4 32B instruction card](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT) describes a separate Qwen-based path: a 100-billion-token training budget sampled from a larger pool, across seven languages. A third lineage, [Apertus-SEA-LION v4 8B](https://huggingface.co/aisingapore/Apertus-SEA-LION-v4-8B-IT), continued pretraining from Swiss AI's Apertus-8B-Instruct-2509 — a reminder that "v4" spans at least three vendor bases, not one recipe reused across model sizes.
+The [Gemma v4 27B card](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B/blob/84691afa9c3dcabef162bbd042af3eca2ef0ddc5/README.md) reports 500 billion CPT tokens, including synthetic data for Khmer. The [Qwen v4 32B IT card](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT/blob/f1169f468d67c46c1019299e67b9a57268f11cc2/README.md) reports CPT on Qwen3-32B followed by instruction fine-tuning and merging. Its roughly 100 billion CPT tokens were sampled from a SEA-Pile v2 pool of over a trillion tokens. The card names seven Southeast Asian languages and also describes training in English. Neither the pool size nor the later instruction pairs should be counted as the CPT budget.
 
-These cards should not be collapsed into one “v4 recipe.” They are different base models and training runs. Model-family choice remains part of the experiment.
+The [Apertus v4 8B IT card](https://huggingface.co/aisingapore/Apertus-SEA-LION-v4-8B-IT/blob/3cb02025474d0e3f57be2e95278f0e3f31c8dba0/README.md) describes a different route: post-training Apertus-8B-Instruct-2509 on about 6.4 million instruction-text pairs, with instruction fine-tuning and distillation from Apertus-70B-Instruct-2509. It does not document an Apertus SEA-LION CPT stage.
 
-### 8.5 v4.5: CPT is not always the next move
+### 8.5 From v4.5 to v5: when to return to CPT
 
-The [Qwen-SEA-LION v4.5 27B instruction card](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT) describes reasoning and multilingual post-training only: logit distillation from the much larger Qwen3.5-397B-A17B on SEA-Instruct-2602, then model merging. There is no v4.5 base model in the collection and no new CPT tokens. A second, independent release confirms the pattern: the [Gemma-SEA-LION v4.5 E2B card](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4.5-E2B-IT) is also post-training only, distilled onto a smaller on-device base. A third artifact in the same generation, the [Qwen-SEA-LION v4.5 27B SpecDecoder](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT-SpecDecoder), is a block-diffusion speculative-decoding drafter — the return on this generation came from serving efficiency, not more training.
+The [Qwen v4.5 27B IT card](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT/blob/544e416f68a5700c7577547ad48e351e7d294116/README.md) describes logit distillation from Qwen3.5-397B-A17B on SEA-Instruct-2602 and model merging. The student was Qwen3.6-27B, not the earlier SEA-LION v4 CPT checkpoint. The [Gemma v4.5 E2B IT card](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4.5-E2B-IT/blob/c028f609f6f84dd0e9b669dad9dc1f9fd61b8bed/README.md) likewise describes post-training on gemma-4-E2B-it. Neither card reports a new regional CPT run.
 
-The sharper fact is what moved underneath the distillation. The 27B instruction model sits on a **Qwen3.6-27B** base — a newer vendor checkpoint than the Qwen3-32B that v4's 100-billion-token CPT run was built on. AI Singapore did not extend that CPT investment forward onto the new base; it started fresh with no continued pretraining at all, the "a newer public checkpoint already offers the desired capability" criterion from [Section 2](#2-when-continued-pretraining-is-the-right-tool) playing out in the team's own release history.
+Serving efficiency still involved training. The [v4.5 SpecDecoder card](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT-SpecDecoder/blob/eca9abb7dbffca65919f38deba19e607a0f882ab/README.md) labels the separate drafter’s stage **SFT**: it trained a block-diffusion model from `z-lab/Qwen3.6-27B-DFlash` with forward KL loss against the v4.5 instruction model. The drafter proposes tokens for that target; its training is not additional CPT of the target.
 
-This is an important strategic point. Once strong multilingual base capability exists, the highest-return work may move to post-training, distillation, data quality, evaluation, and serving. CPT is a tool, not an identity — and sometimes the right response to a stronger new base is to let a CPT investment go rather than protect it.
+Later releases show why this is a checkpoint decision, not a permanent move away from CPT. The Nemotron v4.8 [30B-A3B-Base](https://huggingface.co/aisingapore/Nemotron-SEA-LION-v4.8-30B-A3B-Base/blob/eaef0f2987feed24c426014e75676f85264805b3/README.md) and [120B-A12B-Base](https://huggingface.co/aisingapore/Nemotron-SEA-LION-v4.8-120B-A12B-Base/blob/697faa1127ba76b6b8f8197f3e907be4448c94ee/README.md) cards report a return to CPT: 150 billion and 33.5 billion tokens respectively, in English and ten SEA languages. By contrast, the Qwen v5 [9B](https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-9B/blob/f34956579aca5a4f6633ca662b77b97d5acfa7b1/README.md), [27B](https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-27B/blob/47cf8c8f3a406762c9d0ce2b0615d34855c9131a/README.md) and [397B-A17B-Plus](https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus/blob/611a0cbea98da16e1b469b441351a5cd9537ea62/README.md) cards describe text-only post-training with reinforcement learning and on-policy distillation run together. These are different training choices, not a controlled comparison of their returns.
 
 ### 8.6 A pattern the recipe advice doesn't fully capture
 
-[Section 3.1](#31-base-or-instruction-tuned) calls a base checkpoint the cleanest CPT starting point. SEA-LION's own history mostly does something else: of its CPT runs surveyed here, only the Gemma-2-9B path behind v3-9B started from a true base model. The Llama-based v2 and v3 checkpoints, the Gemma-3-27B-it base behind v4-27B, and the Apertus-8B-Instruct-2509 base behind Apertus-SEA-LION v4 all started from instruction-tuned checkpoints.
+[Section 3.1](#31-base-or-instruction-tuned) calls a base checkpoint the cleanest CPT starting point. SEA-LION has used both kinds. Gemma v3 9B and the Nemotron v4.8 base releases illustrate CPT from base models. The Llama v2 and v3 lines and Gemma v4 27B started from instruction-tuned checkpoints. Qwen v4 reports starting from `Qwen/Qwen3-32B`, which [Qwen’s own card](https://huggingface.co/Qwen/Qwen3-32B/blob/9216db5781bf21249d130ec9da846c4624c16137/README.md) identifies as already post-trained. Apertus v4 is not another example of CPT from an instruction model.
 
-That is not an oversight; it is a trade-off worth naming rather than glossing over. Redoing post-training from a base model is itself expensive, and an instruction-tuned checkpoint's existing behavior is worth protecting if it can be. SEA-LION v3's SimPO-and-merging step shows the buy-back directly: it folds the original instruction-tuned checkpoints back into the CPT'd model, restoring behavior a base-only recipe would otherwise have to rebuild from nothing. The honest version of Section 3.1's advice is not "always start from base." It is: know which behavior CPT puts at risk, and have a concrete plan — merging, replay, or full post-training — to restore it before you start.
+For a post-trained starting checkpoint, decide which behaviours CPT puts at risk and how to test for their loss. Replay, merging, or a new round of post-training may help restore them; the checkpoint’s name alone does not tell you which remedy worked.
 
 ## 9. From batch CPT to deployment-time continual learning
 
@@ -440,5 +440,6 @@ The strongest reason to build CPT capability is not ownership of one checkpoint.
 
 ## Change history
 
+- **2026-12-19 — v1.2:** Corrected the v4 and v4.5 training stages and added the contrasting Nemotron v4.8 CPT and Qwen v5 post-training releases.
 - **2026-08-10 — v1.1:** Distinguished deployment-time continual learning from CPT and added operating implications from Patel's *8 Predictions for the Era of Continual Learning*.
 - **2026-07-29 — v1.0:** Initial reviewed version, checked against current public sources.

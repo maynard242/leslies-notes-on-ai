@@ -5,9 +5,9 @@ kind: "guide"
 section: "Misc"
 status: "Reviewed"
 published: "2026-08-24"
-updated: "2026-08-24"
+updated: "2026-12-19"
 checked: "2026-08-24"
-version: "1.1"
+version: "1.2"
 topics:
   - AI adoption
   - AI agents
@@ -43,24 +43,27 @@ These commands are built-in starting points. Use `:help {topic}` inside Neovim f
 
 1. `:edit {file}`: Open a file for focused work. Confirm the path and repository before editing.
 2. `:write`: Save deliberate edits. Saving records a change; it does not validate the change.
-3. `:grep {pattern}`: Use configured external search and populate quickfix. It depends on `grepprg`, so inspect that setting before assuming which tool or paths it searches. [Quickfix](https://neovim.io/doc/user/quickfix.html)
+3. `:grep {pattern}`: Populate quickfix using the configured search. Check `grepprg` for the search command and, for an external command, `grepformat` for how Neovim parses its output. Do not assume the editor uses bare ripgrep’s defaults. [Search options](https://github.com/neovim/neovim/blob/v0.13.0/runtime/doc/options.txt#L3346-L3359)
 4. `:copen`: Show the current quickfix results. The list may contain stale results from an earlier command.
 5. `:cnext`: Move to the next quickfix result. Read the surrounding code, not only the matching line.
 6. `:cprev`: Move to the prior quickfix result. It navigates the same current list.
 7. `:make`: Run the configured build or test command and parse output through quickfix. It depends on `makeprg` and `errorformat`; parsed output is not proof that the command covered the intended case. [Quickfix](https://neovim.io/doc/user/quickfix.html)
 8. `:terminal`: Run a short interactive command or agent CLI. It is not a persistent-job supervisor. [Terminal](https://neovim.io/doc/user/terminal.html)
-9. `:LspInfo`: Inspect attached LSP client and server state. It reports setup state, not code correctness. [LSP](https://neovim.io/doc/user/lsp.html)
+9. `:checkhealth vim.lsp`: Check whether a language server is attached to the current buffer and inspect its configuration. This checks setup, not code correctness. [Neovim LSP help](https://github.com/neovim/neovim/blob/v0.13.0/runtime/doc/lsp.txt#L53-L57)
 10. `:checkhealth`: Diagnose Neovim prerequisites and configuration. It diagnoses the editor environment, not research validity. [Health](https://neovim.io/doc/user/health.html)
 
 ## Search and quickfix
 
-Use ripgrep for repository search and quickfix for a navigable list of results or diagnostics:
+From the repository root, search in the shell with ripgrep:
 
 ```sh
 rg -n "train_step|loss_fn" src tests
 ```
 
+Shell output does not populate Neovim’s quickfix list. From the same root inside Neovim, search just the Python files and put the matches in quickfix without jumping to the first match:
+
 ```vim
+:vimgrep /train_step\|loss_fn/j src/**/*.py tests/**/*.py
 :copen
 :cnext
 :cprev
@@ -102,5 +105,6 @@ A coding agent can propose edits. It cannot supply the human decision about scop
 
 ## Change history
 
+- **2026-12-19 — v1.2:** Replaced a plugin-only LSP command with the built-in check and showed how to populate quickfix before navigating it.
 - 2026-08-24, v1.1: Added ten built-in commands for the edit, search, run, diagnose, and review loop.
 - 2026-08-24, v1.0: Initial reviewed candidate.

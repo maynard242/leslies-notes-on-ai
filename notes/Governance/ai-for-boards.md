@@ -4,9 +4,9 @@ description: "A board guide to choosing where AI can create value and building t
 kind: "reference"
 section: "Governance"
 published: "2026-08-09"
-updated: "2026-08-09"
+updated: "2026-12-19"
 checked: "2026-08-09"
-version: "1.1"
+version: "1.2"
 status: "Reviewed"
 topics:
   - AI governance
@@ -22,7 +22,7 @@ order: 0
 
 ---
 
-This note starts from a practical judgment: risk management is not the opposite of AI value creation. For consequential AI, proportionate risk management is part of what makes value scalable.[2][4]
+This note starts from a practical judgment: risk management is not the opposite of AI value creation. For consequential AI, the board should ask which risks management needs to control before expanding a use.[2][4]
 
 An organization will struggle to scale AI responsibly if it does not know which systems are in use, who owns them, what data they touch, how they fail, or who can stop them.[4] But a board that discusses only these controls is still asking half the question. It may avoid a visible mistake while missing a larger change in customers, costs, products, competition, and the shape of the business itself.
 
@@ -34,14 +34,14 @@ Newer frameworks connect AI to strategy, capital allocation, operating-model cha
 
 Deloitte's roadmap likewise places AI within strategy, performance, talent, and governance.[5]
 
-In Singapore, SID's 2026 guide, complemented by a GNDI report hosted on SID's site, places the same task in a local governance context.[6][7]
+SID's 2026 guide addresses board oversight in Singapore.[6] SID also hosts a separate international report by the Global Network of Director Institutes (GNDI).[7]
 
 AI governance therefore has two inseparable jobs:
 
 1. **Direct AI toward material, long-term value.**
 2. **Create the confidence, controls, and learning needed to pursue that value at scale.**
 
-Strategy identifies where value may lie. Governance turns intent into repeatable decisions. Risk management helps make those decisions safe enough to scale.
+Strategy identifies where value may lie. Governance turns intent into repeatable decisions. Risk management helps the board decide whether the remaining risk is acceptable before expanding a use.
 
 > **Companion note:** [AI Governance: Five Questions for the Board](/notes/ai-governance-board-note) covers the control and assurance side in detail: inventory, accountability, boundaries, monitoring, and evidence.
 
@@ -139,7 +139,7 @@ Capability lives in the boardroom as well as the business. The board does not ne
 
 Some of these assets take time to build and produce little immediate revenue. Boards therefore need to distinguish an unproductive technology expense from a foundational investment that creates future options. Recent principles name data, infrastructure, talent, change management, partnerships, and M&A as foundational investments.[2] Other board frameworks ask boards to examine architecture, data readiness, vendor dependence, and the build-buy-partner decision as strategic capital-allocation questions.[3][4]
 
-SID's director guidance asks whether the board and enterprise have the skills to oversee AI, whether directors need continuing education, and whether ownership is clear across the board and its committees.[7] The practical test is whether those arrangements improve the quality and speed of decisions—not how many people have attended an AI briefing.
+GNDI asks whether the board and enterprise have the skills to oversee AI and whether directors are keeping those skills current. It also flags the risk of unclear accountability across committees.[7] Ask which decisions changed as a result of that training—not just how many directors attended.
 
 The central question is not “Which model are we using?” It is “What are we becoming unusually capable of doing?”
 
@@ -157,9 +157,9 @@ PwC argues that well-designed risk governance can help organizations adopt AI fa
 - incident processes can support customer and employee trust; and
 - evidence can help a successful system pass from pilot to production.
 
-The alternative is not freedom. It is delay, rework, fragmented buying, quiet misuse, and an eventual reaction when something breaks.
+Ask where weak governance has already caused delay, duplicate purchases, or rework, and what evidence would show that a proposed control helps.
 
-Governance should therefore be proportionate. A drafting assistant using approved public material does not need the same review as an agent that can transfer money or a system that influences hiring. A single heavy process for every use creates bottlenecks. No process creates unmanaged exposure. The board should expect management to build a fast path for bounded uses and stronger challenge for higher-risk or high-consequence ones.[4]
+Governance should therefore be proportionate. A drafting assistant using approved public material does not need the same review as an agent that can transfer money or a system that influences hiring. A single heavy process can hold up low-risk work; no review can leave material risks unseen. The board should expect management to build a fast path for bounded uses and stronger challenge for higher-risk or high-consequence ones.[4]
 
 Trust is part of this infrastructure. Management needs a credible answer for employees, customers, regulators, and partners about how the company uses AI, who is accountable, and what happens when it fails. The board should also ask whether approved policies match actual work, including unsanctioned “shadow AI.”[7]
 
@@ -216,7 +216,7 @@ The NACD guide is a 2025 practitioner resource for directors; it supports the po
 
 The PwC report is dated August 2026 and supports operating-model redesign, risk tiering, and reporting practices.[4] The Deloitte roadmap, published in February 2025 and modified in January 2026, covers strategy, risk, governance, performance, talent, and culture.[5] Both are advisory frameworks rather than outcome evidence.
 
-The Singapore Institute of Directors' 2026 guide is a practical resource published with the Infocomm Media Development Authority, Microsoft, and OpenAI; it frames board oversight as both strategic and responsible.[6] SID's Global Network of Director Institutes report adds survey-informed questions about board capability, stakeholder trust, policy, enterprise-risk integration, and shadow AI.[7] These are governance resources, not evidence that a particular board design causes superior business outcomes.
+The Singapore Institute of Directors' 2026 guide is a practical resource published with the Infocomm Media Development Authority, Microsoft, and OpenAI; it frames board oversight as both strategic and responsible.[6] The GNDI report hosted by SID adds survey-informed questions about board capability, stakeholder trust, policy, enterprise-risk integration, and shadow AI.[7] These are governance resources, not evidence that a particular board design causes superior business outcomes.
 
 [1] https://www3.weforum.org/docs/WEF_Empowering-AI-Leadership_Oversight-Toolkit.pdf — Empowering AI Leadership: An Oversight Toolkit for Boards of Directors
 [2] https://assets.kpmg.com/content/dam/kpmgsites/be/pdf/ai-governance-principles-for-boards-report.pdf — AI Governance Principles for Boards
@@ -224,9 +224,10 @@ The Singapore Institute of Directors' 2026 guide is a practical resource publish
 [4] https://www.pwc.com/us/en/services/governance-insights-center/library/assets/pwc-board-oversight-of-ai-transformation.pdf — Board oversight of AI transformation
 [5] https://www.deloitte.com/us/en/programs/center-for-board-effectiveness/articles/board-of-directors-governance-framework-artificial-intelligence.html — Strategic AI governance roadmap
 [6] https://www.sid.org.sg/Web/Resources/AI_Guide_for_Boards_in_Singapore.aspx — AI Guide for Boards in Singapore
-[7] https://www.sid.org.sg/common/Uploaded%20files/Resources/GNDI-Governingintheageofdisruption-AI.pdf — Governing in the age of disruption: Artificial intelligence
+[7] https://www.sid.org.sg/common/Uploaded%20files/Resources/GNDI-Governingintheageofdisruption-AI.pdf — Global Network of Director Institutes, Governing in the age of disruption: Artificial intelligence
 
 ## Change history
 
 - **2026-08-09 — v1.0:** Initial source-backed publication.
 - **2026-08-09 — v1.1:** Tightened the argument and added SID's Singapore board-governance lens on director capability, trust, and shadow AI.
+- **2026-12-19 — v1.2:** Credited GNDI for the survey report and distinguished risk-governance recommendations from measured outcomes.

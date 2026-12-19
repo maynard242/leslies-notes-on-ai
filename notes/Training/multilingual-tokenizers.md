@@ -9,9 +9,9 @@ topics:
   - "Southeast Asia"
   - "token efficiency"
 published: "2026-07-29"
-updated: "2026-07-29"
+updated: "2026-12-19"
 checked: "2026-07-29"
-version: "1.0"
+version: "1.1"
 status: "Reviewed"
 order: 1
 ---
@@ -154,7 +154,7 @@ A zero unknown-token rate can coexist with terrible efficiency. Byte fallback ma
 
 Suppose a model has an 8,192-token context window. If one language takes twice as many tokens to express comparable content, it effectively gets about half the usable textual context. Conversation history is truncated earlier. Retrieval systems can include fewer passages. Long forms, regulations, and contracts fit less often.
 
-During inference, each extra token requires another autoregressive decoding step. The key-value cache also grows with sequence length. Prefill attention can scale quadratically with sequence length in a straightforward implementation, although FlashAttention, sparse attention, sliding windows, and other techniques change the realized cost. Decode cost is not simply quadratic, but longer prompts and outputs still consume memory bandwidth and time.
+A longer prompt adds prefill work, not one decoding step per input token. In ordinary autoregressive serving, prefill processes prompt tokens in parallel and produces the first output token; decoding then generates subsequent tokens one at a time. Both prompt and output tokens occupy the key-value cache in a standard cached decoder. Measure time to first token separately from time per subsequent output token, as in [DistServe](https://arxiv.org/html/2401.09670v1).
 
 During training, a fixed token budget does not imply a fixed amount of human language. Poorly tokenised languages contribute less semantic content per token. A “100-billion-token multilingual corpus” may therefore allocate much less text to one language than raw token percentages suggest.
 
@@ -310,14 +310,21 @@ Later SEA-LION generations started from strong existing models. The [SEA-LION v3
 
 That choice avoids tokenizer surgery. It also accepts the base tokenizer’s inherited allocation. The trade-off is often sensible: preserving compatibility with a strong checkpoint may be worth more than achieving the best possible regional compression.
 
-The [Gemma-SEA-LION v4 model card](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B) reports a 500-billion-token continued-pretraining run across Southeast Asian languages, English, Chinese, and code, on a Gemma 3 base whose 262,144-token vocabulary already differs from v3's Gemma 2 base at 256,000. The [Qwen-SEA-LION v4 card](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT) reports a third path, on Qwen3-32B, and a fourth lineage, [Apertus-SEA-LION v4](https://huggingface.co/aisingapore/Apertus-SEA-LION-v4-8B-IT), continues pretraining from Swiss AI's Apertus-8B-Instruct-2509 — so "two legitimate strategies" is, by v4, closer to one strategy running four inherited tokenizers concurrently. By v4.5, the [Qwen-SEA-LION model card](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT) emphasizes post-training, distillation, reasoning, and deployment rather than claiming a new regional tokenizer — but the base underneath that post-training moved to Qwen3.6-27B, and its vocabulary grew from 151,936 to 248,320 tokens as a side effect of that move, not a design choice.
+The [Gemma-SEA-LION v4 card](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B/blob/84691afa9c3dcabef162bbd042af3eca2ef0ddc5/README.md) reports 500 billion continued-pretraining tokens. The [Qwen-SEA-LION v4 card](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT/blob/f1169f468d67c46c1019299e67b9a57268f11cc2/README.md) reports continued pretraining on Qwen3-32B with its default tokenizer. The [Apertus-SEA-LION v4 card](https://huggingface.co/aisingapore/Apertus-SEA-LION-v4-8B-IT/blob/3cb02025474d0e3f57be2e95278f0e3f31c8dba0/README.md) also reports keeping its parent’s tokenizer, but the training stage was different: instruction fine-tuning and distillation on Apertus-8B-Instruct-2509, not a reported CPT run. The [Qwen v4.5 card](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT/blob/544e416f68a5700c7577547ad48e351e7d294116/README.md) describes post-training on Qwen3.6-27B with the default Qwen3.6 tokenizer.
 
 This evolution makes the core decision clear:
 
 - **Training from scratch:** design the tokenizer and model together.
 - **Continued pretraining:** preserve the base tokenizer unless measured inefficiency is severe enough to justify vocabulary extension and embedding work.
 
-The clearest evidence of that inheritance is the vocabulary-size sequence itself: 256,000 (v1, custom-built) → 256,000 (v3, inherited from Gemma 2) → 151,936 (v4, inherited from Qwen3) → 248,320 (v4.5, inherited from Qwen3.6) → 262,144 (the parallel Gemma-3 line). Exactly one of those numbers was a deliberate design decision. The rest arrived as a side effect of whichever base model a given release happened to build on — a different failure mode from the mid-CPT vocabulary extension this section is mostly about, and one worth watching for on its own terms: switching base lineage replaces a tokenizer wholesale without anyone performing tokenizer surgery.
+A checkpoint’s `vocab_size` sets the model’s vocabulary dimension; it need not equal the number of IDs the tokenizer defines. The two SEA-LION Qwen releases illustrate the difference:
+
+| Release | Configured vocabulary dimension | Distinct IDs in `tokenizer.json` |
+|---|---:|---:|
+| v4 32B IT | [151,936](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT/blob/f1169f468d67c46c1019299e67b9a57268f11cc2/config.json) | [151,669](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT/blob/f1169f468d67c46c1019299e67b9a57268f11cc2/tokenizer.json) |
+| v4.5 27B IT | [248,320](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT/blob/544e416f68a5700c7577547ad48e351e7d294116/config.json) | [248,070](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT/blob/544e416f68a5700c7577547ad48e351e7d294116/tokenizer.json) |
+
+Count the union of the BPE vocabulary IDs and the added-token IDs, including special tokens. The files describe different inherited tokenizers, not a vocabulary extension performed during SEA-LION CPT. Neither count measures how efficiently the tokenizer encodes a Thai or Burmese passage; that requires tokenizing matched text.
 
 If vocabulary extension is necessary, new embeddings must be initialized and trained. Random initialization is simple but creates a cold region in the embedding space. [OFA](https://arxiv.org/abs/2311.08849) is one example of research that initializes unseen multilingual subwords using information from aligned multilingual vectors and factorises the embedding parameters. Other methods average or compose existing subword embeddings. None makes the change free: the model, output head, checkpoint format, quantization, and serving stack must all agree on the new vocabulary.
 
@@ -423,4 +430,5 @@ The principle is simple: **do not ask whether a tokenizer supports a language. A
 
 ## Change history
 
+- **2026-12-19 — v1.1:** Distinguished prompt prefill from output decoding, corrected the Apertus training stage, and counted defined Qwen tokenizer IDs separately from model dimensions.
 - **2026-07-29 — v1.0:** Initial reviewed version, checked against current public sources.

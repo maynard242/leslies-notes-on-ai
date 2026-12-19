@@ -4,9 +4,9 @@ description: "An engineering reference to post-training methods, their trade-off
 kind: "reference"
 section: "Post-Training"
 published: "2026-07-27"
-updated: "2026-07-27"
+updated: "2026-12-19"
 checked: "2026-07-28"
-version: "1.0"
+version: "1.1"
 status: "Reviewed"
 topics:
   - post-training
@@ -323,7 +323,7 @@ The result supports OPD as a serious efficiency method. It does **not** establis
 
 Thinking Machines Lab's [on-policy distillation experiments](https://thinkingmachines.ai/blog/on-policy-distillation/) reproduce the central mechanism with a reverse-KL token loss and report sizable savings against their SFT and RL comparisons. Their own cost discussion makes the assumptions explicit: teacher generation, log-probability computation, and amortization can change the answer.
 
-A 2026 preprint, [*Rethinking On-Policy Distillation*](https://arxiv.org/abs/2604.13016), studies OPD's behavior and recipes further. Evidence is growing, but public replication remains thinner than for SFT or DPO.
+A 2026 preprint, [*Rethinking On-Policy Distillation*](https://arxiv.org/abs/2604.13016), studies OPD's behavior and recipes further. Its results apply to the teachers, students and training recipes tested; they do not establish that the same recipe transfers to a different pair.
 
 ### Practical constraints
 
@@ -394,9 +394,9 @@ A model that patches the tests has not learned software engineering. It has lear
 
 Self-play asks models to generate their next training challenge.
 
-**[SPIN](https://arxiv.org/abs/2401.01335)** iteratively trains a model to distinguish its own generated responses from human-written responses, then updates the policy through that game. It reduces the need for new preference labels, but still depends on the quality and coverage of the human data that anchors the discriminator.
+**[SPIN](https://arxiv.org/abs/2401.01335)** updates the model to favor reference responses from its existing supervised fine-tuning dataset over responses sampled from the previous policy for the same prompts. No new preference labels are required, but the reference data still matters: the experiment used [UltraChat 200k](https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k), filtered from ChatGPT-generated dialogues.
 
-**[SPICE](https://arxiv.org/abs/2510.24684)** grounds self-play in a document corpus. One model plays Challenger, mining documents to generate tasks near the Reasoner's frontier; the Reasoner learns to solve them. The paper reports gains of 8.9% across its math evaluations and 9.8% across general-reasoning evaluations on its tested model families. Corpus grounding is the important design choice: it supplies external information and makes tasks less self-referential.
+**[SPICE](https://arxiv.org/abs/2510.24684)** grounds self-play in a document corpus. One model plays Challenger, mining documents to generate tasks near the Reasoner's frontier; the Reasoner learns to solve them. Across four tested base models, the authors report average gains over their respective baselines of about 9 percentage points on math and 9.8 points on general reasoning. These are absolute score differences, not relative improvements. Corpus grounding is the important design choice: it supplies external information and makes tasks less self-referential.
 
 The attraction is an automatic curriculum:
 
@@ -664,5 +664,6 @@ The algorithms are increasingly available. The scarce assets are a trustworthy t
 
 ## Version history
 
+- **2026-12-19 — v1.1:** Corrected the provenance of SPIN's reference responses and distinguished SPICE's absolute benchmark gains from relative improvements.
 - **Re-checked 28 July 2026.** Verified the Cursor Composer 1.5 disclosure (20× more RL, post-training compute exceeding base pretraining) and NVIDIA's Nemotron 3 Super RLVR details (21 environments, multi-stage curriculum) against primary and current secondary sources; both confirmed accurate. No corrections found; content unchanged.
 - **1.0 — 27 July 2026.** Reframed the original briefing around feedback sources and update rules; corrected claims about fixed pipelines, DPO, GRPO, compute, and capability creation; added reward modeling, method-selection tables, evaluation gates, agentic environments, merging, primary citations, and operational guidance.

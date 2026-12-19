@@ -4,8 +4,8 @@ description: "A board framework for sharing information quickly while controllin
 kind: "guide"
 section: "Governance"
 published: "2026-08-29"
-updated: "2026-08-30"
-version: "2.1"
+updated: "2026-12-19"
+version: "2.2"
 status: "Reviewed"
 topics:
   - information security
@@ -77,7 +77,7 @@ Zero trust is not distrust of employees. It is the discipline that network locat
 
 This is more important when AI is involved. A model can combine permissions that were granted separately to read a document store, search a repository, create a ticket, and send a message. The question is not whether the system sounds capable. It is what it can read, change, send, publish, delete, or pay for without another decision point.
 
-The useful design is staged autonomy. Start with read-only retrieval and drafting. Move to bounded internal actions after testing. Treat external or irreversible actions as a separate class. A higher-risk system needs more than a stronger instruction. It needs narrower permissions, stronger authentication, confirmed destinations, rate and value limits, and human authority at the point of action.
+For uses the board has approved, this note recommends staged autonomy. Start with read-only retrieval and drafting. Move to bounded internal actions after testing. Treat external or irreversible actions as a separate class. A higher-risk system needs more than a stronger instruction. It needs narrower permissions, stronger authentication, confirmed destinations, rate and value limits, and human authority at the point of action.
 
 ## 6. Control AI agents at the point of action
 
@@ -107,7 +107,7 @@ Monitor workarounds as seriously as alerts. Measure traffic to consumer AI tools
 
 Much of the risk arrives through vendors, model providers, tool servers, retrieval sources, and identity services. Before a material third party connects to company data or authority, assess its security and the contract terms for retention, training use, onward sharing, breach notification, audit, and exit.
 
-For agents, extend this review to every external component: model, tool, connector, memory store, prompt or skill package, and downstream agent. Keep an inventory and owner. Apply secure-development and supply-chain discipline to AI artifacts as well as conventional code: establish provenance, review material updates, manage vulnerabilities, and prove that access can be revoked.[4][8][16] The May 2026 Five Eyes guidance takes a deliberately conservative position on agentic services. A risk-tiered approach is defensible only where management can show that the control boundary, evidence, and recovery path match the authority granted. Concentration in a cloud provider, model provider, identity service, or agent platform is a resilience decision, not a procurement detail.
+For agents, extend this review to every external component: model, tool, connector, memory store, prompt or skill package, and downstream agent. Keep an inventory and owner. Apply secure-development and supply-chain discipline to AI artifacts as well as conventional code: establish provenance, review material updates, manage vulnerabilities, and prove that access can be revoked.[4][8][16] The agencies that issued the May 2026 joint guidance recommend using agentic AI only for low-risk, non-sensitive tasks.[8] If management proposes going further, that is a departure from the recommendation. Ask why the task warrants it, who accepts the risk, and how the limits and recovery path were tested. Concentration in a cloud provider, model provider, identity service, or agent platform is a resilience decision, not a procurement detail.
 
 ## 9. Prepare for the bad day
 
@@ -115,7 +115,7 @@ Detection without recovery is half a program. The board should confirm that four
 
 **Incident response.** Maintain named roles, including legal counsel, communications, security, and business owners, with authority to disconnect systems and revoke access. Run a tabletop exercise at least annually. Include executives and the board in one scenario. Add an AI-agent scenario that tests prompt injection, inappropriate tool use, evidence preservation, containment, and recovery.
 
-**Disclosure readiness.** Under Singapore's Personal Data Protection Act, an organization must assess a suspected breach within 30 calendar days. A breach is notifiable where it is likely to result in significant harm to affected individuals or is of significant scale. A notifiable breach must be reported to the Personal Data Protection Commission as soon as practicable and no later than three calendar days, with affected individuals notified where required. Sector regulators can impose shorter clocks.[12] Know in advance who decides, on what evidence, and with which counsel.
+**Disclosure readiness.** Under Singapore's Personal Data Protection Act, an organization with reason to believe a personal data breach occurred must assess whether it is notifiable in a reasonable and expeditious manner. The PDPC generally expects assessment within 30 calendar days; this is guidance, not a statutory deadline or permission to wait. If the breach meets the significant-harm or significant-scale test, notify the PDPC as soon as practicable and no later than **three calendar days after the day the organization determines the breach is notifiable**. Notify affected individuals where required, at the same time as or after notifying the PDPC. Sector duties may also apply.[12] Know in advance who decides and how the decision is recorded.
 
 **Recovery.** Maintain offline or immutable backups of crown-jewel data. Test restoration and set recovery-time objectives for systems the business cannot operate without. For agents, include rollback or replacement of compromised prompts, tool definitions, memory, configuration, and credentials.
 
@@ -145,18 +145,19 @@ The board's job is not to choose between security and speed. It is to insist tha
 5. [NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final) - US standard; supports least privilege and contextual access.
 6. [CISA fact sheet: implementing phishing-resistant MFA](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf) - US government guidance; supports phishing-resistant authentication.
 7. [NCSC guidance on reducing data exfiltration by malicious insiders](https://www.ncsc.gov.uk/guidance/reducing-data-exfiltration-by-malicious-insiders) - UK government guidance; supports usable controls, monitoring, and data-exfiltration risks.
-8. [CISA, Careful Adoption of Agentic AI Services](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services) (May 2026) - joint guidance for secure design, deployment, operation, and governance of agentic AI.
+8. [Careful Adoption of Agentic AI Services](https://www.cyber.gov.au/sites/default/files/2026-05/careful%5Fadoption%5Fof%5Fagentic%5Fai%5Fservices.pdf) (May 2026), introduction, p. 4 — joint guidance from the Australian, US, Canadian, New Zealand and UK cybersecurity agencies; recommends only low-risk, non-sensitive tasks.
 9. [MITRE ATLAS v2026.07](https://atlas.mitre.org/) - adversarial tactics and techniques against AI-enabled systems, including agents, prompt injection, tools, and context.
 10. [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) - current community security guide for LLM applications.
 11. [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) - community guide for agent goal hijack, tool misuse, memory and context poisoning, supply chain, inter-agent communication, cascading failures, and human-agent trust.
-12. [PDPC guide on managing and notifying data breaches under the PDPA](https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Other-Guides/Guide-on-Managing-and-Notifying-Data-Breaches-under-the-PDPA-15-Mar-2021.pdf) - Singapore regulator guide; supports the 30-day assessment and three-calendar-day notification timelines.
+12. [Singapore PDPA, sections 26C–26D](https://sso.agc.gov.sg/Act/PDPA2012?ProvIds=pr26C-%2Cpr26D-) and [PDPC Advisory Guidelines on Key Concepts, §§20.2–20.5, 20.22–20.26](https://www.pdpc.gov.sg/assets/34058be5-ae13-4c40-89e6-1c945d19f65c) — statutory duties to assess and notify; regulator guidance on the usual assessment period.
 13. [NCSC assessment: the impact of AI on the cyber threat to 2027](https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027) - UK government threat assessment; supports the threat framing.
 14. [NCSC guidelines for secure AI system development: secure design](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines/secure-design) - joint government guidance; supports secure AI design and lifecycle controls.
 15. [ISO/IEC 42001:2023, AI management systems](https://www.iso.org/standard/81230.html) - international standard; supports AI-management-system governance and accountability.
-16. [NIST SP 800-218A, Secure Software Development Practices for Generative AI and Dual-Use Foundation Models](https://csrc.nist.gov/pubs/sp/800/218/a/ipd) - NIST guidance extending the Secure Software Development Framework to generative-AI artifacts and their supply chains.
+16. [NIST SP 800-218A, Secure Software Development Practices for Generative AI and Dual-Use Foundation Models](https://csrc.nist.gov/pubs/sp/800/218/a/final) - final NIST guidance (July 2024) extending the Secure Software Development Framework to generative-AI artifacts and their supply chains.
 
 ## Change history
 
+- **2026-12-19 — v2.2:** Separated the statutory breach notification clock from assessment guidance, cited the final SSDF profile, and stated the joint agencies’ recommended limit on agent use.
 - **2026-08-30 - v2.1:** Retitled to "Sharing, Convenience, and Safety in the Age of AI." Added transaction-bound approvals, authenticated delegation chains, fail-closed egress, memory provenance and promotion gates, AI supply-chain discipline, and recovery that compensates for completed external effects. Clarified the conservative Five Eyes position, breach triggers, and source versioning.
 - **2026-08-30 - v2.0:** Rebuilt as a shorter board framework around safe sharing, secure design, zero trust, and verification. Added agent-specific controls for untrusted context, delegated authority, bounded tool use, memory, evidence, and recovery. Updated the AI-security source base with 2026 CISA, MITRE ATLAS, and OWASP guidance.
 - **2026-08-30 - v1.1:** Retitled to "Balancing Knowledge Sharing, Convenience, and Security" and reframed trust and verification across people, systems, data flows, and consequential actions.

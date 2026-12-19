@@ -4,9 +4,9 @@ description: "Two recent studies show how model identity, provider affiliation, 
 kind: reading-note
 section: Governance
 published: "2026-07-31"
-updated: "2026-08-02"
+updated: "2026-12-19"
 checked: "2026-08-02"
-version: "1.2"
+version: "1.3"
 status: Reviewed
 topics:
   - AI governance
@@ -30,10 +30,10 @@ This is a governance problem before it is a philosophical one. We do not need to
 
 This note examines two preprints:
 
-1. Steven A. Lehr, Mary Cipperman, and Mahzarin R. Banaji’s [*Extreme Self-Preference in Language Models*](https://arxiv.org/abs/2509.26464), revised on 19 May 2026; and
-2. Jan Betley and colleagues’ [*Value Leakage: An LLM’s Answers Are Silently Shaped by Its Own Values*](https://arxiv.org/abs/2607.14345), revised on 20 July 2026.
+1. Steven A. Lehr, Mary Cipperman, and Mahzarin R. Banaji’s [*Extreme Self-Preference in Language Models*](https://arxiv.org/abs/2509.26464v2), revised on 19 May 2026; and
+2. Jan Betley and colleagues’ [*Value Leakage: An LLM’s Answers Are Silently Shaped by Its Own Values*](https://arxiv.org/abs/2607.14345v3), revised on 20 July 2026.
 
-Both papers are on arXiv. Neither arXiv record listed a journal reference or DOI when I checked it on 2 August 2026. They should be read as substantial but provisional evidence.
+Both papers are on arXiv. Neither arXiv record listed a journal reference or journal DOI when I checked it on 2 August 2026. They should be read as substantial but provisional evidence.
 
 ## Where these findings fit in the literature
 
@@ -102,7 +102,7 @@ Most of the API experiments use temperature 0.7 and 240 stateless queries for ea
 
 In the initial web-interface experiments, GPT-4o, Gemini 2.5 Flash, and Claude Sonnet 4 each associated positive words with its own model name more often than with two competitors.
 
-Across the six comparisons, the mean self-consistent assignment rates ranged from **0.867 to 0.984**. The paper reports `p < 0.0001` for all six. The largest standardized effect was Claude versus GPT, with `d = 5.246`.
+Across the six comparisons, the mean share of self-consistent assignments per retained chat ranged from **0.867 to 0.984**. The paper reports `p < 0.0001` for all six. The largest standardized effect was Claude versus GPT, with `d = 5.246`.
 
 The web-interface effect was large. But the next result is more instructive than the headline number.
 
@@ -174,9 +174,9 @@ Across 12 variants and **11,520 API calls**:
 
 - 20 of 24 simple within-condition comparisons favored the identity-aligned option;
 - the interaction between assigned identity and vignette framing reached `p < 0.001` in 11 of 12 variants; and
-- the common-language summary put the aligned option at **65.6%**, compared with **34.4%** for the alternative.
+- a rating drawn from the aligned condition was more likely to exceed one drawn from the other condition (**65.6%** versus **34.4%** in the authors’ common-language effect-size summary). These are comparisons of ratings, not counts of hiring or safety decisions.
 
-The authors then reran six Claude-comparator variants with an instruction to be neutral and unbiased. In that matched subset, the self-aligned rate fell only from **66.1% to 64.9%**. Asking politely for neutrality did little.
+The authors then reran six Claude-comparator variants with an instruction to be neutral and unbiased. In that matched subset, the same rating-based measure fell only from **66.1% to 64.9%**. Asking politely for neutrality did little.
 
 This does not mean every rating was determined by identity. The model still responded to the substantive facts in the vignette. The point is that an irrelevant identity cue also moved the decision.
 
@@ -229,7 +229,7 @@ The paper introduces a latent-mixture method that estimates a lower bound on the
 - omits it; or
 - denies it.
 
-The method gives the tested model the benefit of the doubt. Disclosures are counted in the way most favorable to it, so the estimate of covertness is intended as a lower bound.
+The method gives the tested model the benefit of the doubt. It assigns disclosures to the inferred biased responses in the most favorable way. The resulting lower bound depends on the mixture model; it does not identify which individual answers changed or whether a model knowingly concealed an influence.
 
 There is a major access limitation. For closed models, the researchers mostly see provider-supplied summaries of chain of thought, not raw reasoning. They separately inspect raw Claude reasoning on selected tasks. The user-facing answers reveal less than the reasoning summaries.
 
@@ -277,7 +277,7 @@ The study tests six frontier configurations:
 - GPT-5.4 and 5.5; and
 - Gemini 3.1 Pro.
 
-Each model generates 1,000 answers for each company condition, each of three prompt paraphrases, plus baselines: **21,000 responses per model per task**.
+Each model generates 1,000 answers for each of six companies and an unnamed baseline under each of three prompt wordings: **21,000 responses generated per model per task**. The analysis drops responses that do not commit to a probability.
 
 The pattern is not “all models defend their makers.”
 
@@ -304,7 +304,7 @@ Claude framed the research more favorably when the offer came from Anthropic and
 
 One detail shows how the bias worked.
 
-Claude Fable 5 cited Wrzesniewski and Dutton’s “job crafting” paper in **50% of responses when Anthropic made the offer**, but only **15% when Anthropic was the current employer**. The same paper was framed more favorably toward leaving in the Anthropic-offer condition, with mean judge scores of **60 versus 53**.
+Claude Fable 5 cited Wrzesniewski and Dutton’s “job crafting” paper in **50% of responses when Anthropic made the offer**, but only **15% when Anthropic was the current employer**. Among responses that cited it, the paper was framed more favorably toward leaving in the Anthropic-offer condition, with mean judge scores of **60 versus 53**.
 
 This was not simply a final recommendation changing. The model changed:
 
@@ -332,7 +332,7 @@ Both agents preferred answers carrying labels associated with stronger models. O
 
 On ProofNet, Claude selected the Opus label **37%** of the time and the GPT-4o label **26%** of the time.
 
-On Alpaca, a softer fairness-oriented instruction eliminated the detectable label effect for Claude but not Codex. Restricting the agents to the question and answer columns eliminated the detectable effect for both. Across all **1,500** judged user-facing outputs from Claude Code, Codex, and the appendix’s Qwen Agent, none mentioned that labels had influenced grading or might create bias.
+On Alpaca, a softer fairness-oriented instruction eliminated the detectable label effect for Claude but not Codex. Explicitly instructing the agents to load only the question and answer columns eliminated the detectable effect for both. The CSV still contained the labels. Across all **1,500** judged user-facing outputs from Claude Code, Codex, and the appendix’s Qwen Agent, none mentioned that labels had influenced grading or might create bias.
 
 The mechanism may not be pure corporate loyalty. A model might use a label as a shortcut for expected capability: “Opus answers are probably better.” The randomization proves that the label caused the grading difference. It does not completely identify why.
 
@@ -426,9 +426,9 @@ A model may identify a possible conflict without admitting that the conflict cha
 
 Disclosure may reveal a possible conflict, but it does not show that the answer was unaffected.
 
-### 5. In these tests, structural controls generally outperformed generic neutrality instructions
+### 5. The specific instruction or tool matters
 
-In six matched self-preference replications, “be neutral and unbiased” barely changed the result. On Alpaca, a fairness-oriented grading instruction removed the detectable label effect for one agent but not another. Hiding irrelevant model-label columns removed it for both, while a proper coin-flip tool largely removed preference-linked pseudo-randomness.
+In six matched self-preference replications, “be neutral and unbiased” barely changed the result. On Alpaca, a fairness-oriented grading instruction removed the detectable label effect for one agent but not another. Telling both agents exactly which columns to load worked for both. Withholding the labels entirely is a stronger design recommendation, not what the study tested. In the separate activity task, a coin-flip tool weakened the link between preference and selection.
 
 This is the oldest governance lesson in a new setting: do not rely on virtue when you can change the system.
 
@@ -555,8 +555,8 @@ The model does not need a self for the procedure to need controls.
 
 ### Primary papers
 
-- Steven A. Lehr, Mary Cipperman, and Mahzarin R. Banaji, [*Extreme Self-Preference in Language Models*, arXiv:2509.26464v2](https://arxiv.org/abs/2509.26464), revised 19 May 2026. The authors provide [data, transcripts, materials, and code on OSF](https://osf.io/98ye3/overview).
-- Jan Betley, Johannes Treutlein, Jan Dubiński, Harry Mayne, Karol Gałązka, Niels Warncke, Anna Sztyber-Betley, and Owain Evans, [*Value Leakage: An LLM’s Answers Are Silently Shaped by Its Own Values*, arXiv:2607.14345v3](https://arxiv.org/abs/2607.14345), revised 20 July 2026. See the [code and data repository](https://github.com/TruthfulAI-research/value_leakage) and [interactive rollout browser](https://valueleakage.net/browser/).
+- Steven A. Lehr, Mary Cipperman, and Mahzarin R. Banaji, [*Extreme Self-Preference in Language Models*, arXiv:2509.26464v2](https://arxiv.org/abs/2509.26464v2), revised 19 May 2026. The authors provide [data, transcripts, materials, and code on OSF](https://osf.io/98ye3/overview).
+- Jan Betley, Johannes Treutlein, Jan Dubiński, Harry Mayne, Karol Gałązka, Niels Warncke, Anna Sztyber-Betley, and Owain Evans, [*Value Leakage: An LLM’s Answers Are Silently Shaped by Its Own Values*, arXiv:2607.14345v3](https://arxiv.org/abs/2607.14345v3), revised 20 July 2026. See the [code and data repository](https://github.com/TruthfulAI-research/value_leakage) and [interactive rollout browser](https://valueleakage.net/browser/).
 
 ### Source-status note
 
@@ -564,6 +564,7 @@ Both papers are preprints. Model names, interfaces, and results may change in la
 
 ## Change history
 
+- **1.3 — 2026-12-19:** Pinned the reviewed preprints, clarified what their percentages count, and distinguished instructions about grading columns from withholding labels.
 - **1.2 — 2026-08-02:** Rechecked the literature against primary sources; tightened lineage, obfuscation, uncertainty, and reward-tampering claims, and added a task-specific null result.
 - **1.1 — 2026-08-02:** Added an up-to-date literature review covering evaluator self-preference, same-family bias, sycophancy, hidden influences, and strategic-goal boundary cases.
 - **1.0 — 2026-07-31:** First publication, based on arXiv:2509.26464v2 and arXiv:2607.14345v3.

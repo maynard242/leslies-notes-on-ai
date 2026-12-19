@@ -4,9 +4,9 @@ description: "An engineer-first reference for making, keeping, and proving claim
 kind: "reference"
 section: "Governance"
 published: "2026-07-27"
-updated: "2026-08-09"
+updated: "2026-12-19"
 checked: "2026-08-09"
-version: "2.4"
+version: "2.5"
 status: "Reviewed"
 topics:
   - AI governance
@@ -21,8 +21,8 @@ order: 2
 
 **An engineer-first reference for building claims, controls, and evidence**
 
-**Version 2.4 — 9 August 2026**
-Regulatory and tooling facts were checked against the cited sources on 9 August 2026. This is engineering guidance, not legal advice. Law, standards, model behavior, and tool ownership change at different speeds; see Appendix D.
+**Version 2.5 — 19 December 2026**
+Regulatory and tooling facts were checked against the cited sources on 9 August 2026; the December revision checks only the legal points identified in the change log. This is engineering guidance, not legal advice. Law, standards, model behavior, and tool ownership change at different speeds; see Appendix D.
 
 ---
 
@@ -825,8 +825,8 @@ A rollback may stop future behavior but cannot unsend a message, unpublish conte
 Do not reduce incident duties to one universal number. Examples:
 
 - California SB 53 generally requires a frontier developer to report a covered critical safety incident to the Office of Emergency Services within **15 days** of discovery; an incident posing an imminent risk of death or serious physical injury must be disclosed within **24 hours** to an appropriate authority as required by law.
-- New York’s RAISE Act (S8828, Chapter 96 of 2026, effective 1 January 2027) requires a frontier developer to report a critical safety incident within **72 hours** of determining that one occurred or learning facts sufficient for a reasonable belief that one occurred. A separate **24-hour** duty applies when the developer discovers imminent risk of death or serious physical injury. Check both statutes for a system that spans California and New York.
-- EU AI Act Article 73 generally requires a covered high-risk provider to report no later than **15 days after awareness**, with shorter maxima of **two days** for a widespread infringement or serious and irreversible critical-infrastructure disruption and **10 days** after causation of a death is established or suspected. Deployer notifications and systemic-risk GPAI reporting follow different role and event rules; map the exact facts to Articles 26, 55, and 73.
+- New York’s RAISE Act (S8828, Chapter 96 of 2026, effective 1 January 2027) requires a frontier developer to report a critical safety incident to the designated Financial Services office within **72 hours** of determining that one occurred or learning facts sufficient for a reasonable belief that one occurred. A separate **24-hour** duty requires disclosure to an appropriate authority as required by law when the developer discovers that the incident poses an imminent risk of death or serious physical injury. Check both statutes for a system that spans California and New York.
+- EU AI Act Article 73(2) requires the covered provider to report immediately once it establishes a causal link or its reasonable likelihood, and no later than **15 days after awareness**. For a widespread infringement or serious and irreversible critical-infrastructure disruption, report immediately and no later than **two days after awareness**. For a death, Article 73(4) requires a report immediately once the provider or deployer establishes or suspects a causal relationship, and no later than **10 days after the provider or, where applicable, the deployer becomes aware of the serious incident**. Do not wait for proof of causation. Deployer notifications and systemic-risk GPAI reporting have separate rules (Articles 26 and 55).
 - Privacy, cybersecurity, product, sector, and contract clocks may also apply to the same event.
 
 The runbook should contain a jurisdiction-specific decision tree maintained with counsel—not a paragraph copied from this document.
@@ -906,7 +906,7 @@ For every evidence item record source, date, system version, independence, metho
 
 #### EU conformity assessment
 
-The EU AI Act’s enacted high-risk regime requires technical documentation, risk management, data governance, logging, human oversight, and evidence on accuracy, robustness, and cybersecurity, with conformity-assessment routes depending on system category and other applicable product law. Chapter III Sections 1–3 apply to Article 6(2)/Annex III systems from 2 December 2027 and Article 6(1)/Annex I systems from 2 August 2028. The 2026 Digital Omnibus changed timing and several implementation details. Do not generalize “mostly self-assessment” into a universal rule; identify the system’s Article 6 route, annex, sector legislation, harmonized standards, and notified-body requirements.
+The EU AI Act’s enacted high-risk regime requires technical documentation, risk management, data governance, logging, human oversight, and evidence on accuracy, robustness, and cybersecurity, with conformity-assessment routes depending on system category and other applicable product law. Under amended Article 113(c), Chapter III Sections 1–3, except Article 6(5), apply to Article 6(2)/Annex III systems from 2 December 2027 and Article 6(1)/Annex I systems from 2 August 2028. The 2026 Digital Omnibus changed timing and several implementation details. Do not generalize “mostly self-assessment” into a universal rule; identify the system’s Article 6 route, annex, sector legislation, harmonized standards, and notified-body requirements.
 
 #### Access determines assurance strength
 
@@ -1090,8 +1090,8 @@ Key dates:
 | 27 Jul 2026 | Regulation 2026/1744 enters into force, three days after publication |
 | 2 Aug 2026 | General application date; Article 50 transparency duties apply according to the amended Act’s structure; Commission and national-authority enforcement began for applicable provisions |
 | 2 Dec 2026 | Providers of covered generative systems placed on the market before 2 Aug 2026 must comply with Article 50(2); new prohibited-practice provisions on specified non-consensual intimate material and child sexual abuse material apply |
-| 2 Dec 2027 | Chapter III Sections 1–3 apply to high-risk systems classified under Article 6(2) and Annex III |
-| 2 Aug 2028 | Those sections apply to high-risk systems classified under Article 6(1) and Annex I product legislation |
+| 2 Dec 2027 | Chapter III Sections 1–3, except Article 6(5), apply to high-risk systems classified under Article 6(2) and Annex III |
+| 2 Aug 2028 | The same sections, with the same Article 6(5) exception, apply to high-risk systems classified under Article 6(1) and Annex I product legislation |
 
 Important corrections to common summaries:
 
@@ -1117,7 +1117,7 @@ A June 2026 [executive order on advanced AI innovation and security](https://www
 
 #### California SB 53
 
-California’s Transparency in Frontier Artificial Intelligence Act is codified in the Business and Professions Code and effective 1 January 2026. The [official text](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53) defines frontier models using more than `10^26` operations and imposes framework, transparency, whistleblower, and incident provisions with role and size distinctions. Incident reporting includes the 15-day rule and the 24-hour imminent-risk rule described in Section 3.6. Cal OES may designate a substantially equivalent or stricter federal reporting standard; a developer that declares its intent and complies with that designated standard can be deemed compliant with the state section. Read the code for scope and definitions; do not compress it into “all AI developers must report.”
+California’s Transparency in Frontier Artificial Intelligence Act is codified in the Business and Professions Code and effective 1 January 2026. The [official text](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53) defines frontier models using more than `10^26` operations and distinguishes developer duties. A frontier developer must publish a transparency report before or when it deploys a new or substantially modified frontier model. Large frontier developers must also publish a framework and add risk-assessment summaries to the report. The critical-incident duty is not limited to large developers. Incident reporting includes the 15-day rule and the 24-hour imminent-risk rule described in Section 3.6. Cal OES may designate a substantially equivalent or stricter federal reporting standard; a developer that declares its intent and complies with that designated standard can be deemed compliant with the state section. Read the code for scope and definitions; do not compress it into “all AI developers must report.”
 
 #### California AB 2013
 
@@ -1125,13 +1125,15 @@ California’s Transparency in Frontier Artificial Intelligence Act is codified 
 
 #### New York RAISE Act
 
-New York repealed the original RAISE Act framework and replaced it with a chapter amendment, [S8828, Chapter 96 of 2026](https://www.nysenate.gov/legislation/bills/2025/S8828), signed 27 March 2026 and effective 1 January 2027. The amended Act defines a frontier model using more than `10^26` FLOPs, defines a large frontier developer as one whose annual gross revenue, including affiliates, **exceeded $500 million** in the preceding calendar year, and requires a published frontier AI framework and safety assessment before deploying a covered model. It creates an oversight office inside the Department of Financial Services, requires large frontier developers to file internal-risk-assessment summaries every three months or on another written schedule agreed by the office, and sets civil penalties up to $1 million for a first violation and $3 million for subsequent violations. Its critical-safety-incident clock is **72 hours** after determination or after learning facts sufficient for a reasonable belief that an incident occurred, with a separate 24-hour duty for imminent risk of death or serious physical injury. The Act reaches covered frontier models developed, deployed, or operating wholly or partly in New York. A pre-amendment summary of the December 2025 announcement is now stale; read the chapter amendment.
+New York repealed the original RAISE Act framework and replaced it with a chapter amendment, [S8828, Chapter 96 of 2026](https://www.nysenate.gov/legislation/bills/2025/S8828), signed 27 March 2026 and effective 1 January 2027. A frontier model is a foundation model trained using more than `10^26` integer or floating-point operations, counting the original run and subsequent fine-tuning, reinforcement learning, or other material modifications the developer applies. A frontier developer must publish a transparency report before or when it deploys a new or substantially modified frontier model. A large frontier developer—one whose gross annual revenue with affiliates **exceeded USD 500 million** in the preceding calendar year—must also publish and implement a frontier AI framework and include summaries of its risk assessments, results, third-party involvement, and other framework steps in the report. The Act creates an oversight office inside the Department of Financial Services, requires large frontier developers to file internal-risk-assessment summaries every three months or on another written schedule agreed by the office, and sets civil penalties up to USD 1 million for a first violation and USD 3 million for subsequent violations. Its critical-safety-incident clock is **72 hours** after determination or after learning facts sufficient for a reasonable belief that an incident occurred, with a separate 24-hour duty for imminent risk of death or serious physical injury. The Act reaches covered frontier models developed, deployed, or operating wholly or partly in New York. A pre-amendment summary of the December 2025 announcement is now stale; read the chapter amendment.
 
 #### Colorado
 
 Colorado repealed the original Colorado AI Act (SB24-205) and replaced it with [SB26-189](https://leg.colorado.gov/bills/sb26-189), signed by Governor Polis on 14 May 2026. The replacement reframes the law around **automated decision-making technology (ADMT)** used to make a “consequential decision.” Covered domains include education, employment, financial and lending services, insurance, healthcare, essential government services or benefits, and the lease or purchase of residential real estate in Colorado. Differentiated price, cost-sharing, compensation, or other material terms count when reasonably likely to materially limit, delay, deny, or fundamentally alter access or opportunity in a covered domain. The law replaces SB24-205’s risk-assessment and attorney-general notice framework with developer documentation, three-year developer/deployer records, pre-use notice, a 30-day post-adverse-outcome disclosure, and correction plus meaningful human review or reconsideration to the extent commercially reasonable.
 
-The Act’s general effective date is 1 January 2027; specified provisions took effect on passage. Enforcement is currently stayed: an [April 2026 federal-court order](https://www.troutmanprivacy.com/wp-content/uploads/sites/941/2026/04/US_DIS_COD_1_26cv1515_d8891528e364_MINUTE_ORDER_The_parties_Motion_ECF_No_22_is_GRANT.pdf) bars initiation of enforcement, including investigation, for alleged violations of SB24-205 or replacement/amending legislation occurring through 14 days after a ruling on x.AI’s preliminary-injunction motion. That motion is procedurally tied to final adoption of implementing rules; Colorado’s [official rulemaking page](https://coag.gov/ai/) still described pre-rulemaking rather than final rules on 9 August 2026. The case remained pending and litigation deadlines were stayed; the order does not adjudicate SB26-189’s validity. Verify the full docket and rulemaking status before a release decision.
+The statute generally takes effect on 1 January 2027 and applies to consequential decisions made on or after that date; specified provisions took effect on passage (SB26-189, §5). The [Attorney General](https://coag.gov/ai/) filed the final rules on 9 December 2026. The [Secretary of State’s record](https://www.coloradosos.gov/CCR/eDocketDetails.do?trackingNum=2026-00360) lists **14 January 2027** as the effective date of 4 CCR 904-6. Separately, the [Attorney General’s 11 December letter, p. 3](https://coag.gov/app/uploads/2026/12/2026.12.11-ADMT-Chatbot-Cover-Letter_.pdf) says the office will not enforce the ADMT Act for the first three months after the rules’ effective date. That is an agency enforcement position, not a change to either effective date.
+
+An [April 2026 federal court order](https://www.troutmanprivacy.com/wp-content/uploads/sites/941/2026/04/US_DIS_COD_1_26cv1515_d8891528e364_MINUTE_ORDER_The_parties_Motion_ECF_No_22_is_GRANT.pdf) directed the defendant not to initiate enforcement, including investigation, for alleged violations of SB24-205 or its replacement occurring on or before 14 days after a ruling on x.AI’s preliminary-injunction motion. It tied the motion to final adoption of implementing rules. The order did not decide SB26-189’s validity. Whether any judicial restraint remains in force has not been verified; check the full docket and later orders before relying on it.
 
 ### 5.4 Singapore and other voluntary frameworks
 
@@ -1540,8 +1542,8 @@ Evidence does not choose the acceptable trade-off. The release decision must sti
 | EU GPAI regime | Binding EU regulation | providers of covered GPAI models; added duties for systemic risk | model documentation, downstream information, copyright policy and training-content summary; evaluation, systemic-risk, incident and cybersecurity evidence for systemic-risk models |
 | California SB 53 | Binding state statute | defined frontier and large frontier developers | framework and transparency publications, incident reporting, employee protections, assessment records |
 | California AB 2013 | Binding state statute | defined public generative-AI systems/services released or substantially modified from 1 Jan 2022; publication duties began by 1 Jan 2026 | public training-data documentation |
-| New York RAISE Act (S8828, Ch. 96/2026) | Binding state statute, effective 1 Jan 2027 | defined frontier and large frontier developers operating wholly or partly in New York | frontier AI framework, safety assessments, 72-hour incident reports, three-month or agreed-schedule internal-risk summaries |
-| Colorado SB26-189 (ADMT) | Binding state statute, generally effective 1 Jan 2027 with specified provisions effective on passage; enforcement currently stayed by court order | developers/deployers of automated decision-making technology for consequential decisions | documentation, three-year records, consumer notices/disclosures, correction and human review/reconsideration |
+| New York RAISE Act (S8828, Ch. 96/2026) | Binding state statute, effective 1 Jan 2027 | defined frontier and large frontier developers operating wholly or partly in New York | deployment transparency reports; 72-hour and imminent-risk 24-hour disclosures; large developers: framework, added assessment summaries and periodic internal-risk summaries |
+| Colorado SB26-189 (ADMT) | Binding state statute, generally effective 1 Jan 2027 (specified provisions effective on passage); 4 CCR 904-6 effective 14 Jan 2027; verify court orders separately | developers/deployers of automated decision-making technology for consequential decisions | documentation, three-year records, consumer notices/disclosures, correction and human review/reconsideration |
 | NIST AI RMF 1.0 | Voluntary framework; revision underway | organizations managing AI risk | risk register and Govern/Map/Measure/Manage evidence |
 | NIST AI 600-1 GenAI Profile | Voluntary profile | organizations managing generative-AI risk | GenAI-specific risk and action mapping |
 | NIST SP 800-218A | Voluntary secure-development community profile | producers and acquirers of generative AI and dual-use foundation-model systems | AI-adapted SSDF practices and evidence |
@@ -1733,6 +1735,10 @@ Preprints are research evidence, not settled fact. Check publication status, ver
 
 ### Change log
 
+**Version 2.5 — 19 December 2026**
+
+- Corrected EU reporting and application triggers, distinguished New York developer duties, and separated Colorado’s statutory, rulemaking and court timelines.
+
 **Version 2.4 — 9 August 2026**
 
 - Added a start-here map and reframed the six-week plan as a six-stage baseline so teams can navigate and adapt the guide without weakening stage exits.
@@ -1779,4 +1785,4 @@ Preprints are research evidence, not settled fact. Check publication status, ver
 
 ---
 
-*End of document. Version 2.4, 9 August 2026.*
+*End of document. Version 2.5, 19 December 2026.*

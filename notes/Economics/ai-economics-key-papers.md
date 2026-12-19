@@ -4,7 +4,7 @@ description: "A living reference list of key papers on AI's economic and social 
 kind: reference
 section: Economics
 published: "2026-10-05"
-updated: "2026-10-05"
+updated: "2026-12-19"
 status: Maintained
 topics:
   - economics
@@ -25,15 +25,15 @@ Landmark papers and empirical studies, with what each finds and why it matters.
 
 **[Employment Outlook 2023: Artificial Intelligence and the Labour Market](https://www.oecd.org/en/publications/oecd-employment-outlook-2023_08785bba-en.html)** — OECD, 2023
 
-First cross‑country synthesis of AI’s labour‑market impacts, based on surveys of workers and firms in OECD countries, emphasising task change over job loss and the importance of skills and social dialogue.
+The underlying [2022 surveys](https://doi.org/10.1787/ea0a0fe1-en) covered manufacturing and finance in seven countries. Most employers reported no change in employment; the surveys did not measure the size of job gains or losses.
 
-**[A Task‑Based Approach to Inequality](https://economics.mit.edu/sites/default/files/2024-07/A%20Task-Based%20Approach%20to%20Inequality.pdf)** — Acemoglu, 2024
+**[A Task‑Based Approach to Inequality](https://economics.mit.edu/sites/default/files/2024-07/A%20Task-Based%20Approach%20to%20Inequality.pdf)** — Acemoglu and Restrepo, 2024
 
 Theoretical and empirical framework linking automation and task displacement to declines in the labour share and rising inequality, providing a cautionary baseline for interpreting AI.
 
 **[Artificial Intelligence and Wage Inequality](https://www.oecd.org/en/publications/artificial-intelligence-and-wage-inequality_bf98a45c-en.html)** — OECD, 2024
 
-Empirical study using AI exposure indices and wage data across 19 OECD countries, finding no effect on between‑occupation wage inequality so far and some evidence of reduced within‑occupation wage dispersion.
+Across 19 OECD countries in 2014–18, the study found no detectable association between occupational AI exposure and increased between-occupation wage inequality, and some evidence of narrower wage dispersion within occupations. The data predate widespread chatbot use.
 
 **[Gen‑AI: Artificial Intelligence and the Future of Work](https://www.imf.org/en/publications/staff-discussion-notes/issues/2024/01/14/gen-ai-artificial-intelligence-and-the-future-of-work-542379)** — IMF, 2024
 
@@ -43,43 +43,43 @@ Provides a global dashboard of AI exposure and preparedness, showing about 40 pe
 
 Synthesises early empirical work on generative AI’s labour‑market effects, highlighting methodological heterogeneity and unsettled conclusions.
 
-**[Generative AI and Cross‑Border Service Outsourcing](https://thedocs.worldbank.org/en/doc/2770aa5def57e42a6d2449c90d6cf974-0070062026/original/10-Chen.pdf)** — Chen, 2026
+**[Automation without Borders: Generative AI and Cross-Border Service Outsourcing](https://thedocs.worldbank.org/en/doc/2770aa5def57e42a6d2449c90d6cf974-0070062026/original/10-Chen.pdf)** — Betai and Chen, 2026, conference slides
 
-Early empirical paper showing that AI exposure can reduce international outsourcing contracts and value to developing countries by roughly one‑third to two‑fifths, illuminating distributional risks in global value chains.
+On one freelance platform, the authors estimate about one-third fewer outsourced contracts at mean exposure after ChatGPT’s release, with losses concentrated in developing countries. The slides give conflicting estimates for contract value.
 
 ### AI Adoption
 
-**[AI Index Report 2025](https://aiindex.stanford.edu/report/)** — Stanford HAI, 2025
+**[AI Index Report 2025](https://hai.stanford.edu/ai-index/2025-ai-index-report)** — Stanford HAI, 2025
 
-Data‑rich annual overview of AI capabilities, investment, and deployment, including trends in training compute, model performance, and the growing share of industry‑developed models.
+Data‑rich annual overview of AI capabilities, investment, and deployment, including trends in training compute, model performance, and the growing industry share of notable models.
 
 ### AI and Productivity
 
 **[Generative AI Could Raise Global GDP by 7%](https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent)** — Goldman Sachs, 2023
 
-Investment‑bank analysis projecting a 7 percent increase in global GDP and 1.5 percentage‑point annual productivity boost, alongside exposure of up to 300 million full‑time equivalent jobs, highlighting upside and disruption.
+The [March 2023 scenario](https://www.gspublishing.com/content/research/en/reports/2023/03/27/d64e052b-0f6e-45d7-967b-d7be35fabd16.pdf) puts the eventual global GDP level about 7% above baseline. It projects just under 1.5 percentage points more annual US labour-productivity growth for a decade after widespread adoption. Globally, work equivalent to 300 million full-time jobs could be exposed to automation; that is not a forecast of jobs lost.
 
-**[Generative AI at Work](https://www.nber.org/papers/w31161)** — Brynjolfsson, Li, Raymond, 2023, NBER; QJE
+**[Generative AI at Work](https://doi.org/10.1093/qje/qjae044)** — Brynjolfsson, Li and Raymond, QJE; [2023 working paper](https://www.nber.org/papers/w31161)
 
-Landmark RCT showing a 14–15 percent productivity boost for customer‑support agents from a generative‑AI assistant, with largest gains for less‑experienced workers, illustrating augmentation in practice.
+The authors compared customer-support agents at one firm before and after they gained access to an AI assistant with agents who did not yet have access or never received it. The final study estimates 15% more issues resolved per hour across 5,172 agents, with larger gains for novices. Managers staggered access; only a separate small pilot was randomized.
 
 **[The Economic Potential of Generative AI: The Next Productivity Frontier](https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier)** — McKinsey Global Institute, 2023
 
-Widely cited scenario analysis estimating 2.6–4.4 trillion US dollars of annual value and a 0.1–0.6 percentage‑point boost to labour‑productivity growth, useful as an upper‑bound benchmark.
+Across 63 use cases, McKinsey models USD 2.6–4.4 trillion in potential annual value. Its estimate of 0.1–0.6 percentage points of additional annual labour-productivity growth through 2040 depends on adoption and how workers redeploy time saved.
 
-**[AI Adoption, Productivity and Employment: Evidence from European Firms](https://www.bis.org/publ/work1325.pdf)** — BIS / EIB, 2024
+**[AI Adoption, Productivity and Employment: Evidence from European Firms](https://www.bis.org/publ/work1325.htm)** — Aldasoro et al., BIS Working Paper 1325, 2026
 
-Firm‑level evidence that AI adoption raises productivity without immediate net job losses, aligning more with mid‑range productivity projections than with “super‑boom” scenarios.
+Using US peers’ adoption rates to estimate the effect of AI adoption in EU firms, the authors find a 4% higher level of labour productivity and no detectable short-run decline in firm employment. This does not test economy-wide growth forecasts.
 
 ### AI Macro and Policy
 
 **[Broadening the Gains from Generative AI: The Role of Fiscal Policies](https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/06/11/Broadening-the-Gains-from-Generative-AI-The-Role-of-Fiscal-Policies-549639)** — IMF, 2024
 
-Sets out a coherent fiscal policy framework for AI, arguing against robot taxes and in favour of stronger capital taxation, upgraded social protection, and targeted training and ALMPs.
+The authors advise against a tax specific to generative AI and favour stronger capital-income taxation, social protection and training. Their simulations nevertheless allow a temporary automation tax to improve welfare when transition costs are high.
 
-**[AI Compute Sovereignty: Infrastructure Control Across Territories, Cloud Providers, and Accelerators](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5312977)** — Lehdonvirta et al., 2025
+**[AI Compute Sovereignty: Infrastructure Control Across Territories, Cloud Providers, and Accelerators](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5312977)** — Hawkins, Lehdonvirta and Wu, 2025
 
-Empirical mapping of AI compute infrastructure and ownership, clarifying what “compute sovereignty” means in practice and the trade‑offs facing governments.
+Maps nine leading public cloud providers, distinguishing where data centres sit from the nationality of their owners and of their accelerator vendors.
 
 **[Competition in Artificial Intelligence Infrastructure](https://www.oecd.org/en/publications/competition-in-artificial-intelligence-infrastructure_623d1874-en/full-report/component-5.html)** — OECD, 2025
 
@@ -91,7 +91,7 @@ Comprehensive overview of AI in development, introducing the “Four Cs” (conn
 
 **[Meek Models Shall Inherit the Earth](https://ide.mit.edu/wp-content/uploads/2026/01/Meek_Models_Jan2026.pdf?x65156)** — MIT IDE, 2026
 
-Argues, with empirical modelling, that diminishing returns to compute will make modest‑budget models increasingly competitive, with implications for competition and democratisation of AI.
+Research brief on a model of training progress: under its assumptions, modest-budget models could narrow the performance gap with frontier models.
 
 **[World Development Report 2026: Artificial Intelligence for Development](https://thedocs.worldbank.org/en/doc/1e4e52502104a331fb42cba0d4afa995-0050062026/original/WDR2026-Concept-Note.pdf)** — World Bank, 2026, Concept Note
 
@@ -109,77 +109,77 @@ Landmark analysis stating AI will affect financial systems, productivity, consum
 
 **[African Development Bank (AfDB)](https://www.afdb.org/en/news-and-events/press-releases/africas-ai-revolution-african-development-bank-report-projects-1-trillion-additional-gdp-2035-use-ai-enhance-productivity-89619)** — 2025, Major Report
 
-Strategic roadmap for AI in Africa; projects AI could generate $1 trillion in additional GDP by 2035; outlines three-phase roadmap: ignition (2025–27), consolidation (2028–31), and scale (2032–35); developed under G20 Digital Transformation Working Group; finds AI in sub-Saharan Africa more likely to augment than substitute labor.
+The roadmap projects that inclusive AI deployment could add up to USD 1 trillion to Africa’s GDP by 2035. Developed under the G20 Digital Transformation Working Group, it sets out three phases: ignition (2025–27), consolidation (2028–31), and scale (2032–35).
 
-**[Bernie Sanders / US Senate — Robot Tax Proposal for Large Corporations](https://www.taxnotes.com/featured-news/robot-tax-proposal-sparks-skepticism-over-its-practicality/2025/10/20/7t67l)** — 2025
+**[US Senate HELP Committee minority staff — Robot tax proposal](https://www.sanders.senate.gov/wp-content/uploads/10.6.2025-The-Big-Tech-Oligarchs-War-Against-Workers.pdf)** — 2025
 
-A US Senate report (October 2025) — citing a ChatGPT-based model estimating AI/automation could replace ~100 million jobs over 10 years, and data showing generative AI accounted for >10,000 job cuts in first 7 months of 2025 — included a "robot tax" proposal for large corporations to fund displaced workers. Senator Sanders was among proponents.
+The minority staff’s ChatGPT-based scenario puts 97 million US jobs at risk of replacement over ten years under aggressive adoption; the robot tax is a proposal. Separately, [Challenger’s July report, Table 4](https://www.challengergray.com/wp-content/uploads/2025/07/Challenger-Report-July-2025.pdf), counts 10,375 announced US employer cuts citing AI through July 2025, not verified layoffs caused by generative AI.
 
-**[Brynjolfsson et al. — "Canaries in the Coal Mine": AI Already Reducing Entry-Level Employment](https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/)** — 2025
+**[Brynjolfsson et al. — “Canaries in the Coal Mine”: Early-career employment by AI exposure](https://www.hci.org/sites/default/files/public/2025-10/Canaries_BrynjolfssonChandarChen.pdf)** — August 2025 version
 
-Stanford Digital Economy Lab working paper documents 6 facts about AI's employment effects. Key finding: In jobs with high AI exposure, employment for 22–25 year olds fell 6% between late 2022 and July 2025 — signalling early displacement concentrated at entry-level positions.
+In continuously observed ADP firms, employment of 22–25-year-olds in the two most AI-exposed occupational quintiles fell 6% between late 2022 and July 2025, while employment of 35–49-year-olds there grew by over 9%. These are headcount changes, not a count of layoffs attributable to AI.
 
 **[Digital Progress and Trends Reports](https://www.worldbank.org/en/publication/dptr2025-ai-foundations)** — 2025, Flagship Report
 
-Second edition of DPTR, focused on AI; highlights the "global AI divide"; spotlights affordable "Small AI" solutions for developing countries; outlines infrastructure, data governance, skills, and trust as four foundational pillars for inclusive AI; presents data-driven snapshot of AI readiness across income groups.
+The same World Bank report listed above highlights affordable “Small AI” solutions for developing countries. Its four foundations are connectivity (energy and digital infrastructure), compute, context (data), and competency (skills).
 
 **[European Bank for Reconstruction and Development (EBRD)](https://www.ebrd.com/home/news-and-events/publications/economics/transition-reports/transition-report-2025-26.html)** — 2025, Annual Flagship Report
 
-Centers AI and demographics as dual transformation forces; explores whether AI and robots will soon conduct nearly all economically significant activities, making demographic concerns irrelevant; analyzes AI's potential role in addressing aging and labor shortages in EBRD transition economies.
+Demographic change is the report’s organizing question. It examines automation, migration and longer working lives as possible responses to ageing and labour shortages in transition economies.
 
 **[KPMG / University of Melbourne — 58% View AI as Trustworthy, Only 46% Willing to Trust It](https://kpmg.com/xx/en/our-insights/ai-and-technology/trust-attitudes-and-use-of-ai.html)** — 2025
 
-The most comprehensive global AI trust study to date (48,340 people across 47 countries, November 2024–January 2025): on average, 58% of people view AI systems as trustworthy, but only 46% are willing to actually trust them. AI adoption rising but "trust remains a critical challenge." Workers are hiding AI use from managers.
+In an online survey of 48,340 people in 47 countries (November 2024–January 2025), 58% viewed AI systems as trustworthy and 46% said they were willing to trust them. Neither question measured actual reliance. A separate workplace section asked AI users about disclosing their use.
 
-**[OECD Employment Outlook 2025 — AI Reshaping Skills Demand](https://www.oecd.org/en/publications/oecd-employment-outlook-2025_194a947b-en.html)** — 2025
+**[OECD Employment Outlook 2025 — Can We Get Through the Demographic Crunch?](https://www.oecd.org/en/publications/oecd-employment-outlook-2025_194a947b-en.html)** — 2025
 
-OECD Employment Outlook 2025 ("Can We Get Through the Demographic Crunch?") highlights AI as a key factor reshaping labour markets, increasing demand for digital, business, and management skills. Focus on demographic pressures intersecting with AI-driven labour transformation.
+Examines what population ageing means for living standards, labour markets and social cohesion. Its focus is demographic change, not shifts in employer demand for particular AI skills.
 
 **[UNCTAD](https://unctad.org/publication/technology-and-innovation-report-2025)** — 2025, Annual Flagship Report
 
 Major UNCTAD report warning of growing AI inequality — "AI is not inherently inclusive"; projects AI global market value at $4.8 trillion by 2033; finds AI could affect up to 40% of jobs worldwide; identifies three leverage points: infrastructure, data, and skills; provides roadmap for inclusive AI, especially from developing-country perspective; calls for urgent action to prevent widening digital divide.
 
-**[WEF Future of Jobs Report 2025 — 92M Jobs Displaced, 170M Created by 2030](https://www.eweek.com/news/inside-ai-employment-paradox-2026/)** — 2025
+**[WEF Future of Jobs Report 2025 — Employer expectations to 2030](https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf)** — 2025
 
-WEF's Future of Jobs Report 2025 projects 92 million current jobs will become obsolete by 2030 (mainly clerical, secretarial, manual roles), offset by creation of approximately 170 million new roles — a net positive of ~78 million jobs (+7% global net increase). AI/information processing is expected to create ~11 million jobs and displace ~9 million in its direct category.
+Extrapolating employer expectations to 1.2 billion formal jobs in the covered roles, WEF projects 170 million jobs created and 92 million displaced by 2030, a net gain of 78 million (7%) across all structural trends. AI and information processing account for an estimated 11 million created and 9 million displaced.
 
 **[World Bank East Asia/Pacific — Only 10% of Jobs Complementary to AI](https://www.worldbank.org/en/region/eap/publication/future-jobs)** — 2025
 
 World Bank report finds only about 10% of jobs in the East Asia and Pacific region involve tasks complementary to AI — similar to other emerging economies but far below the 30% share in advanced economies.
 
-**[World Bank South Asia — Only 7% of Jobs at Risk; AI Skills Demand Up 75%](https://www.worldbank.org/en/news/press-release/2025/10/03/south-asia-development-update-october-2025-press-release)** — 2025
+**[World Bank South Asia — Jobs, AI, and Trade](https://documents1.worldbank.org/curated/en/099520310212533663/pdf/IDU-1bf9cfe2-ce51-4c62-b46e-613807362ae4.pdf)** — 2025
 
-World Bank's October 2025 South Asia Development Update ("Jobs, AI and Trade") finds South Asia's labour market is less exposed to AI than other regions, with only 7% of jobs at risk of displacement due to predominance of low-skill, agricultural, and manual work. However, AI-related job postings in South Asia more than doubled from 2.9% to 6.5% of all listings (Jan 2023–March 2025), and demand for AI skills grew 75%.
+About 7% of jobs in South Asia combine high AI exposure with low complementarity, a proxy for displacement risk rather than a job-loss rate. In a separate online postings dataset, listings requiring AI skills grew 75% faster than non-AI listings; their share rose from 2.9% to 6.5% between early 2023 and early 2025.
 
 **[AI Policy Observatory (OECD.AI)](https://oecd.ai/en/ai-publications/the-oecd-ai-index-technical-paper)** — 2026, Technical Paper / Index
 
-New composite framework measuring national AI capabilities across five dimensions: policy implementation, R&D, infrastructure, jobs & skills, and AI diffusion; designed to provide evidence-based support for AI governance decisions.
+The index groups 28 indicators for OECD member countries into five components: AI research and development, AI enabling infrastructure, AI policy environment, jobs and skills, and international co-operation.
 
 **[Acemoglu & Restrepo — "Automation and Rent Dissipation" (QJE, 2026)](https://academic.oup.com/qje/advance-article-abstract/doi/10.1093/qje/qjag006/8445541)** — 2026
 
 Daron Acemoglu and Pascual Restrepo's paper in the Quarterly Journal of Economics uncovers how automation disproportionately targets tasks that pay workers above-market wages, eroding those wage rents and amplifying wage losses for affected workers — explaining why automation may worsen inequality even where aggregate productivity rises.
 
-**[Edelman Trust Barometer 2026 — AI Fears + Economic Anxiety Driving Social Insularity](https://prsay.prsa.org/2026/01/23/edelman-trust-barometer-economic-anxiety-ai-fears-distrust-making-people-insular/)** — 2026
+**[Edelman Trust Barometer 2026 — Trust in people from different backgrounds](https://www.edelman.com/trust/2026/trust-barometer)** — 2026
 
-The full 2026 Edelman Trust Barometer (published January 2026) finds: 70% of respondents are hesitant or unwilling to trust people with different values or backgrounds. "Steep decline in workforce happiness" amidst AI fears, national isolationism, and tariff uncertainty. Trust in AI companies has fallen sharply (from general tech trust of 76%). Fear of foreign actors spreading disinformation at all-time highs.
+Seven in ten respondents said they were hesitant or unwilling to trust someone different from themselves. This measures interpersonal trust; it does not establish a decline in trust in AI companies or show that AI caused social insularity.
 
-**[New Research — AI Raises Average Wages 21%, Reduces Wage Inequality (2026)](https://www.foxbusiness.com/economy/ai-raises-average-wages-21-substantially-reduces-wage-inequality-researchers-find)** — 2026
+**[Task-Specific Technical Change and Comparative Advantage](https://www.ifo.de/sites/default/files/docbase/docs/cesifo1_wp12403.pdf)** — Althoff and Reichardt, 2026
 
-A 2026 paper finds AI generates sizable welfare gains for almost all workers at labour market entry — equivalent to permanent wage gains of 26–34% for most workers — and raises average wages by 21%, substantially reducing wage inequality (contrasting with Acemoglu & Restrepo findings, likely reflecting different modelling assumptions and timeframes).
+In the authors’ AI counterfactual, average wages rise by 21% and wage inequality falls as tasks require fewer skills. The 26–34% figure for most labour-market entrants expresses expected welfare gains in permanent-wage equivalents, not observed raises.
 
-**[ScienceDirect — AI, Economic Inequality, and Sustainable Peace (2026)](https://www.sciencedirect.com/science/article/pii/S2590291126002524)** — 2026
+**[AI, Economic Inequality, and Sustainable Peace](https://doi.org/10.1016/j.ssaho.2026.102687)** — Zandieh, 2026
 
-Recent paper (2026) finds automation disproportionately affects routine and semi-skilled occupations while enhancing returns to high-skill workers and firms controlling data and computational infrastructure — creating structural inequality dynamics relevant to global security and peace.
+The author develops a conceptual framework linking technological disruption, fiscal capacity, inequality and peace. It is an argument about how these mechanisms interact, not an estimate of occupational returns.
 
 ### AI Adoption
 
 **[AI Ethics and Governance](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)** — 2021, International Normative Instrument
 
-The world's first global normative instrument on AI ethics, adopted by 193 UNESCO Member States; covers human rights, transparency, accountability, fairness; UNESCO's Readiness Assessment Methodology (RAM) is the implementation tool; in 2024, RAM identified compliance and governance gaps in 78% of participating nations.
+UNESCO’s 193 Member States adopted the Recommendation in November 2021. It covers human rights, transparency, accountability and fairness. The [Readiness Assessment Methodology](https://unesdoc.unesco.org/ark:/48223/pf0000385198.locale=en) helps countries identify implementation needs; it is not a pass/fail compliance audit.
 
 **[AI in Education](https://unesdoc.unesco.org/ark:/48223/pf0000386693)** — 2023, Policy Guidance Document
 
-First UNESCO guidance on generative AI in educational and research contexts; human-centred approach to gen AI deployment; addresses equity in access, ethical design, and need for transparent/accountable AI systems; widely distributed to member state education ministries.
+UNESCO guidance on generative AI in education and research takes a human-centred approach to access, equity, ethical design and accountability.
 
 **[Asian Infrastructure Investment Bank (AIIB)](https://www.aiib.org/en/news-events/news/2024/AIIB-Launches-InfraTech-Portal-to-Bring-Value-of-Technology-to-Infrastructure.html)** — 2024, Digital Platform Initiative
 
@@ -191,59 +191,59 @@ Provides data on AI diffusion and the ICT sector; uses machine learning and big 
 
 **[Human Development Report](https://hdr.undp.org/content/human-development-report-2025)** — 2025, Annual Flagship Report
 
-Explores AI's implications for human development; argues that AI is at an inflection point and that choices made now will determine whether it enhances or diminishes human capabilities; notes alarming deceleration in human development progress; finds AI breakneck adoption by businesses and individuals while noting the risk of exacerbating the AI divide; calls for bold decisions to shape AI's trajectory toward human development goals.
+The report argues that human choices will determine whether AI expands or diminishes capabilities, against a backdrop of slowing human development. It does not attribute that slowdown to AI.
 
 **[Africa — AI $10 Billion Initiative Launched (AfDB + UNDP)](https://www.afdb.org/en/news-and-events/press-releases/african-development-bank-undp-and-partners-launch-ai-10-billion-initiative-during-2026-nairobi-ai-forum-91104)** — 2026
 
-African Development Bank and UNDP launched the "AI 10 Billion Initiative" at the 2026 Nairobi AI Forum — a continental drive to accelerate responsible AI adoption and inclusive digital economic growth across Africa. NVIDIA-powered GPU facilities being built across Africa, expected completion by end 2026.
+African Development Bank and UNDP launched the “AI 10 Billion Initiative” at the 2026 Nairobi AI Forum. It seeks to mobilise up to USD 10 billion by 2035 for responsible AI adoption across Africa; this is a financing goal, not money already disbursed.
 
 ### AI and Productivity
 
 **[IMF Working Paper — "The Global Impact of AI: Mind the Gap" (April 2025)](https://www.imf.org/en/Publications/WP/Issues/2025/04/11/The-Global-Impact-of-AI-Mind-the-Gap-566129)** — 2025
 
-IMF working paper examines how AI's global impact varies significantly across countries and income groups, emphasising risk of a "global AI divide" where advanced economies capture most productivity gains while developing countries face displacement risks.
+In a multiregion economic model, the authors project that AI’s growth impact in advanced economies could be more than twice that in low-income economies, reflecting differences in exposure, preparedness and access to technology and data. Smaller simulated gains do not imply job losses.
 
 **[Inter-American Development Bank (IDB/IADB)](https://publications.iadb.org/en/artificial-intelligence-framework-inter-american-development-group)** — 2025, Institutional Policy Framework
 
 IDB Group's strategic AI framework; recognizes urgency of AI adoption in LAC to catalyze productivity, inclusion, and sustainable development; addresses personal data protection gaps (9 IDBG borrowing countries lack data protection laws as of publication); covers AI governance for the institution and its borrowing countries.
 
-**[OECD — "The Impact of AI on Productivity, Distribution and Growth" (2025)](https://www.oecd.org/en/publications/the-impact-of-artificial-intelligence-on-productivity-distribution-and-growth_8d900037-en.html)** — 2025
+**[OECD — “The Impact of Artificial Intelligence on Productivity, Distribution and Growth”](https://www.oecd.org/en/publications/the-impact-of-artificial-intelligence-on-productivity-distribution-and-growth_8d900037-en.html)** — 2024
 
-OECD published a major analytical paper on AI's impact on productivity, distribution (inequality), and growth — part of its ongoing work tracking AI's economic effects across member countries.
+Filippucci et al. review mechanisms, early evidence and policy challenges; this is a synthesis rather than a new cross-country estimate.
 
-**[Penn Wharton Budget Model — AI Will Raise GDP 1.5% by 2035, 3.7% by 2075](https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth)** — 2025
+**[Penn Wharton Budget Model — Projected impact of AI on US productivity and GDP](https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth)** — 2025
 
-PWBM projects AI will increase US productivity and GDP by 1.5% by 2035, nearly 3% by 2055, and 3.7% by 2075. Approximately 10% of current US GDP could be affected in the short run, rising to 15% over two decades under partial adoption.
+PWBM projects US total factor productivity and GDP levels 1.5% above a no-AI path by 2035, nearly 3% by 2055, and 3.7% by 2075. The 10% of current GDP potentially affected in the short run, rising to 15% over two decades, is a share of activity exposed, not a GDP gain.
 
 **[ECB — General-Purpose Technology Lag Before Aggregate Gains](https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp260323_1~1e06784a89.en.html)** — 2026
 
-ECB speech cites how investments in new general-purpose technologies (AI) initially reduce measured productivity, with aggregate gains materialising only after a substantial lag — validating the J-curve framework.
+The speech discusses the productivity J-curve: investments in a new technology may initially depress measured productivity before gains appear. It cites a possible mechanism, not a measured lag for AI.
 
 ### AI Macro and Policy
 
-**[BIS Quarterly Review](https://www.bis.org)** — 2024, BIS Quarterly Review Article
+**[Large language models: a primer for economists](https://www.bis.org/publ/qtrpdf/r_qt2412b.pdf)** — Kwon et al., 2024, BIS Quarterly Review
 
 Accessible introduction to LLMs for economic policy practitioners; explains how LLMs work, their capabilities and limitations; discusses applications in economic research and central banking.
 
 **[UN Secretary-General's High-Level Advisory Body on AI](https://www.un.org/sites/un2.un.org/files/governing_ai_for_humanity_final_report_en.pdf)** — 2024, Advisory Body Final Report
 
-Landmark report from UN SG's HLAB-AI; outlines blueprint for addressing AI risks and sharing transformative potential globally; proposes seven institutional innovations: (1) International Scientific Panel on AI, (2) Global Dialogue on AI Governance, (3) Global Fund on AI for SDGs, (4) AI Capacity Development Network, (5) Standards Exchange, (6) Global Data Framework, and (7) AI Office at the UN; based on extensive global consultations and AI Risk Pulse exercise.
+The advisory body recommends (1) an international scientific panel on AI, (2) a policy dialogue on AI governance, (3) an AI standards exchange, (4) a capacity development network, (5) a global fund for AI, (6) a global AI data framework and (7) an AI office in the UN Secretariat. These are the report’s proposals, not a list of institutions it established.
 
 **[Asian Development Bank (ADB)](https://www.adb.org/adpr/editions/digital-transformation)** — 2025, Flagship Policy Report
 
-Presents evidence and case studies on how digital technologies (including AI) contribute to inclusive development in Asia-Pacific; covers AI applications in agriculture, SMEs, financial services, and public service delivery; emphasizes policy frameworks for digital transformation.
+Uses case studies to examine how digital transformation can support inclusive development in Asia-Pacific. The policy package covers digital technologies generally, not just AI.
 
-**[BIS Papers](https://www.bis.org/publ/bppdf/bispap154.pdf)** — 2025, BIS Paper
+**[The AI supply chain](https://www.bis.org/publ/bppdf/bispap154.pdf)** — Gambacorta and Shreeti, BIS Paper 154, 2025
 
-Analyzes market structure dynamics across the AI technology stack; examines concentration among AI hardware, model, and service providers; assesses systemic risks from dependency on few large technology companies; notes global standards coordination efforts including AI Action Summit (Paris, Feb 2025).
+Examines concentration and competition across five layers: hardware, cloud infrastructure, training data, foundation models and AI applications. The authors discuss implications for consumer choice, resilience and financial stability.
 
-**[Harnessing AI in Social Security](https://www.oecd.org/en/publications/harnessing-artificial-intelligence-in-social-security_b52405c1-en/full-report/building-an-ai-ready-workforce_9aa41028.html)** — 2025, Policy Report
+**[Harnessing AI in Social Security](https://doi.org/10.1787/b52405c1-en)** — OECD, 2025, Policy Report
 
-Documents how AI can improve access to social security benefits by getting right benefits to right people at right time; covers concrete policy levers and implementation challenges; addresses risks of algorithmic bias in benefit determination.
+Drawing on work with three French social security agencies and Italy’s INPS, the report discusses potential uses for improving access to benefits, implementation challenges and risks of algorithmic bias. It does not estimate a change in benefit take-up.
 
-**[ScienceDirect — AI and Income Inequality (China County-Level Data, 2025)](https://www.sciencedirect.com/science/article/abs/pii/S0264275125005815)** — 2025
+**[AI and income inequality in Chinese counties](https://www.sciencedirect.com/science/article/abs/pii/S0264275125005815)** — Zhang, Han et al., 2025
 
-Study using county-level China data finds AI significantly reshapes income distribution in the digital economy, with complex effects on urban-rural and regional income gaps.
+A county-level panel study associates AI development with a widening urban–rural income gap within Chinese counties. The estimated relationship varies with local conditions, including infrastructure.
 
 **[Social Finance Institute — "Generative AI, Inequality, and Opportunity" (2025)](https://socialfinance.org/insight/shaping-the-future-of-work-generative-ai-inequality-and-opportunity/)** — 2025
 
@@ -253,17 +253,17 @@ Research brief compiling latest economics and public policy evidence on AI's rol
 
 UNCTAD August 2025 policy brief warns that without timely and tailored strategies for integrating AI into industrial and innovation policies, developing countries risk falling behind. Recommends AI be embedded in broader development frameworks.
 
-**[US — December 11, 2025 EO: Federal Preemption of State AI Laws](https://www.sidley.com/en/insights/newsupdates/2025/12/unpacking-the-december-11-2025-executive-order)** — 2025
+**[US Executive Order 14365 — Federal strategy on state AI laws](https://www.govinfo.gov/content/pkg/FR-2025-12-16/pdf/2025-23092.pdf)** — 2025
 
-President Trump signed a second major AI Executive Order on December 11, 2025 — "Ensuring a National Policy Framework for Artificial Intelligence" — seeking to block states from passing or enforcing AI laws that conflict with federal policy, citing protections for innovation from "onerous and excessive" state laws. Signals federal preemption strategy.
+Signed on 11 December 2025, the order directs federal officials to evaluate state AI laws, challenge certain laws in court and prepare a legislative recommendation for a uniform federal framework (§§3–4, 8). The order itself does not enact blanket preemption of state AI laws.
 
-**[Sovereign AI Infrastructure Market — $61.4B in 2025, Projected $78.6B by End 2026](https://www.nextmsc.com/report/sovereign-ai-infrastructure-market-ic4315)** — 2026
+**[Sovereign AI infrastructure market — USD 61.40 billion estimated for 2025; USD 78.61 billion projected for end-2026](https://www.nextmsc.com/report/sovereign-ai-infrastructure-market-ic4315)** — 2026
 
-The Sovereign AI Infrastructure Market was valued at $61.40 billion in 2025 and is expected to reach $78.61 billion by end of 2026, reflecting the trend of nations building domestically controlled AI compute.
+Next Move Strategy Consulting estimates this market at USD 61.40 billion in 2025 and forecasts USD 78.61 billion by the end of 2026. These are the vendor’s market estimates, not audited public expenditure.
 
-**[World Development Reports](https://www.worldbank.org/en/publication/wdr2026)** — 2026, World Development Report (WDR 2026)
+**[World Development Report 2026: The Promise of Artificial Intelligence](https://www.worldbank.org/en/publication/wdr2026)** — World Bank, 2026
 
-Explores AI as a general-purpose technology (GPT) from a developing-country perspective; examines governance and institutional arrangements for inclusive/responsible AI; explicitly corrects the academic bias toward high-income country perspectives; investigates both leapfrogging opportunities and widening-gap risks.
+The final report, distinct from the concept note above, examines opportunities for developing economies to use AI and the risk that gaps will widen.
 
 ## Recent captures
 
@@ -274,8 +274,8 @@ Added by the research pipeline, newest first.
 - [Digital Labor Platforms as Infrastructure of Extractivism](https://arxiv.org/abs/2609.37614v1) (Julian Posada, 2026)
 - [AI-based matching improves refugee employment in a double-blind randomized trial](https://arxiv.org/abs/2609.35448v1) (Kirk Bansak, Jens Hainmueller, Dominik Hangartner et al., 2026)
 - [Can Labor Markets Function in the Age of AI? The Evaluation Bottleneck in Hiring](https://arxiv.org/abs/2609.30058v1) (Itai Ashlagi, Ramesh Johari, Jon Kleinberg et al., 2026)
-- [AI adoption in Chinese enterprises boosts productivity but raises concerns about jobs and skills - International Labour Organization](https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUEh5M05PZ2JLenV0QWR5eGlTbjZhQk9DWDBsX0ZGMUFoOHpGc054VmZ0ZWxiS1FtRnNMM3FudWx4VFg3MWVnT1prYUFQamtnLWZWSTc3WjU1N1Vha29DRkRlc3VkTFVlOVVneS1pMjBlU3VoamZsTktuSW5MQ1NYMmk5OHVlSE5PdEhNQUxkdFpmV0d1VjVvdHY3bTBqOUxMeHZfX1c0blRrYWc?oc=5) (2026)
-- [Further results on AI and labor market reallocation](https://marginalrevolution.com/marginalrevolution/2026/09/further-results-on-ai-and-labor-market-reallocation.html?utm_source=rss&utm_medium=rss&utm_campaign=further-results-on-ai-and-labor-market-reallocation) (Tyler Cowen, 2026)
+- [Artificial intelligence adoption in Chinese enterprises: Productivity effects, workforce implications, and policy challenges](https://doi.org/10.54394/00035342) (International Labour Organization, 2026)
+- [Artificial Intelligence and Labor Market Reallocation](https://conference.nber.org/conf_papers/f247923.pdf) (Hie Joo Ahn and Nicholas A. Carollo, 2026)
 - [Characterizing Bluesky Content Moderation Service: From Automation of Service to Landscape of Harms](https://arxiv.org/abs/2609.11373v1) (Pushpdeep Singh, Sayeh Jarollahi, Ayan Majumdar et al., 2026)
 - [The Psychological Costs of Artificial Intelligence Adoption in Software Engineering](https://arxiv.org/abs/2609.03456v1) (Adam Alami, Elda Paja, Abhishek Tiwari, 2026)
 - [The Pulse Beneath the Job Title: Monthly Readings of Requirements and Tasks from 750 Million Chinese Job Ads](https://arxiv.org/abs/2608.26924v1) (Qin Chen, Ying Fang, Xiangyu Wang et al., 2026)
@@ -295,3 +295,7 @@ Added by the research pipeline, newest first.
 ### AI Macro and Policy
 
 - [Is AI Widening the Wage Gap? A Hybrid Agentic Simulation for Labor Equity](https://arxiv.org/abs/2609.33367v1) (Zhongbo Hu, Zonghang Wu, Georgina Curto et al., 2026)
+
+## Change history
+
+- **2026-12-19:** Corrected study designs, exposure measures, forecast baselines and source attributions; removed unsupported compliance and infrastructure claims and clarified the scope of the US executive order.
