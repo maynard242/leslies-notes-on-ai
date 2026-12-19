@@ -21,7 +21,7 @@
     "gray-matter": "latest",
     "katex": "^0.18.4",
     "mdast-util-to-string": "latest",
-    "next": "^16.3.1",
+    "next": "^16.5.3",
     "react": "latest",
     "react-dom": "latest",
     "reading-time": "latest",
@@ -44,19 +44,19 @@
     "@types/react-dom": "^19.2.4",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "latest",
-    "eslint-config-next": "^16.3.1",
+    "eslint-config-next": "^16.5.3",
     "typescript": "6.0.3",
     "vitest": "latest"
   },
   "overrides": {
     "minimatch": "10.2.6",
-    "brace-expansion": "5.0.9",
-    "js-yaml": "4.3.1",
+    "brace-expansion": "5.1.6",
+    "js-yaml": "4.3.3",
     "gray-matter": {
-      "js-yaml": "3.15.1"
+      "js-yaml": "3.15.3"
     },
     "nanoid": "3.3.18",
     "postcss": "8.5.23",
-    "sharp": "0.35.3"
+    "sharp": "0.35.6"
   }
 }
